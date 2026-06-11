@@ -1,6 +1,6 @@
 "use client";
 
-import { SignUpSchema } from "@/app/schemas/signUp";
+import { SignUpSchema } from "@/schemas/signUp";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldGroup, Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
