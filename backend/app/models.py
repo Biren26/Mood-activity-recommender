@@ -1,4 +1,4 @@
-from database import Base, engine
+from app.database import Base, engine
 from sqlalchemy.orm import  Mapped, mapped_column
 from sqlalchemy import String
 

@@ -1,23 +1,19 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
-from models import create_table
-from app.services.user_service import create_user
-from app.schemas.user import UserCreate
+from app.middleware import setup_middleware
+from app.models import create_table
+from app.api.routes import auth
 
-app = FastAPI()
+app = FastAPI(title="My App")
+
+# create tables on startup
 create_table()
 
-@app.post("/register")
-def register_user(user: UserCreate):
+# CORS for Next.js frontend
+setup_middleware(app)
 
-    db_user = create_user(
-        user.name,
-        user.email,
-        user.password
-    )
+# include routes
+app.include_router(auth.router)
 
-    return {
-        "id": db_user.id,
-        "name": db_user.name,
-        "email": db_user.email
-    } 
+@app.get("/")
+def root():
+    return {"message": "API is running"}
