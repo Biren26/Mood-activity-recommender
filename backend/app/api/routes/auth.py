@@ -16,9 +16,5 @@ def register_user(user: UserCreate):
         user.password
     )
 
-    db_user = create_user(
-        user.name,
-        user.email,
-        user.password,
-    )
+    db_user = create_user(user.name, user.email, hashed_password)
     return db_user

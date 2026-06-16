@@ -2,8 +2,8 @@ from app.models import User
 from app.database import SessionLocal
 from sqlalchemy import select
 
-#Insert Data 
-def create_user(name: str, email:str, passowrd:str):
+# Insert Data
+def create_user(name: str, email: str, password: str):
     with SessionLocal() as session:
         user = User(name=name, email=email, password=password)
         session.add(user)

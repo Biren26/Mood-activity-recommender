@@ -1,4 +1,4 @@
-import api from "@/lib/axios";
+import { api } from "@/lib/axios";
 import { CreateUser, UserOut } from "@/types/user";
 
 export const registerUser = async (data: CreateUser): Promise<UserOut> => {

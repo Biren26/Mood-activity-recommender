@@ -9,9 +9,16 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { registerUser } from "@/services/authService"; 
 
 
 export default function Sign_Up(){
+    const router = useRouter();
+    const [serverError, setServerError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState(false);
+
     const form = useForm({
         resolver: zodResolver(SignUpSchema),
         mode: "onChange",
@@ -23,8 +30,23 @@ export default function Sign_Up(){
         },
     });
 
-    const onSubmit = (data) => {
-        console.log(data);
+        const onSubmit = async (data) => {
+        setServerError(null);
+        setIsLoading(true);
+
+        try {
+            await registerUser({
+                name: data.name,
+                email: data.email,
+                password: data.password,
+            });
+            router.push("/");   // redirect on success
+        } catch (err: any) {
+            // FastAPI sends error as { detail: "..." }
+            setServerError(err.response?.data?.detail || "Registration failed. Try again.");
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return(
@@ -46,6 +68,9 @@ export default function Sign_Up(){
                 <CardDescription>Create an account to get started</CardDescription>
             </CardHeader>
             <CardContent>
+                {serverError && (
+                    <p className="text-sm text-red-500 mb-4">{serverError}</p>
+                )}
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                     <FieldGroup>
                         <Controller 
@@ -112,7 +137,10 @@ export default function Sign_Up(){
                             )}
                         />
 
-                        <Button type="submit">Sign up</Button>
+                        <Button type="submit" disabled={isLoading}>
+                            {isLoading ? "Creating account..." : "Sign up"}
+                        </Button>
+                            
                     </FieldGroup>
                     
                 </form>
