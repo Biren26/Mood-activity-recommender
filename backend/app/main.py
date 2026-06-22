@@ -3,7 +3,7 @@ from app.middleware import setup_middleware
 from app.models import create_table
 from app.api.routes import auth
 
-app = FastAPI(title="My App")
+app = FastAPI(title="Felto")
 
 # create tables on startup
 create_table()

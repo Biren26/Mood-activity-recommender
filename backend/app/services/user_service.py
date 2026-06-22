@@ -10,7 +10,8 @@ def create_user(name: str, email: str, password: str):
         session.commit()
         session.refresh(user)
         return user
-    
+
+#Retrieve Data    
 def get_user_by_email(email:str):
     with SessionLocal() as session:
         stmt = select(User).where(User.email == email)

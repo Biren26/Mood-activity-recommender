@@ -1,6 +1,6 @@
-from app.database import Base, engine
 from sqlalchemy.orm import  Mapped, mapped_column
 from sqlalchemy import String
+from app.database import Base, engine
 
 # class Base(DeclarativeBase):
 #     pass
