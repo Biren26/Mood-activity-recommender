@@ -10,7 +10,7 @@ export function Navbar(){
             <div className="flex items-center ">
                 <Link href="/" className="flex items-center gap-0">
                    <Image
-                        src="/logo/felto.png"
+                        src="/felto.png"
                         alt="Mood logo"
                         width={56}
                         height={56}
@@ -25,7 +25,7 @@ export function Navbar(){
                 <Link className={buttonVariants({ variant: "ghost" })} href="/about">About</Link>
 
                 <div className="flex items-center gap-2">
-                    <Link href="/auth/login" className="flex items-cente gap-2">
+                    <Link href="/login" className="flex items-cente gap-2">
                         <CircleUser className="w-6 h-6 text-gray-700 hover:text-black transition" />
                         <span>Sign up</span>
                     </Link>

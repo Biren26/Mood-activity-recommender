@@ -9,51 +9,74 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { loginUser } from "@/services/authService";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
+export default function Sign_Up() {
+    const router = useRouter();
+    const [serverError, setServerError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState(false);
 
-export default function Sign_Up(){
     const form = useForm({
         resolver: zodResolver(LoginSchema),
         mode: "onChange",
-        defaultValues:{
-            email:"",
-            password:"",
+        defaultValues: {
+            email: "",
+            password: "",
         },
     });
 
-    const onSubmit = (data) => {
-        console.log(data);
+    const onSubmit = async (data) => {
+        setServerError(null);
+        setIsLoading(true);
+
+        try {
+            await loginUser({
+                email: data.email,
+                password: data.password,
+            });
+            router.push("/");   // redirect on success
+        } catch (err: any) {
+            // FastAPI sends error as { detail: "..." }
+            setServerError(err.response?.data?.detail || "Login failed. Try again.");
+        } finally {
+            setIsLoading(false);
+        }
     };
 
-    return(
+    return (
         <Card className="relative">
             <CardHeader>
-               
                 <Link
                     href="/"
                     className={buttonVariants({
-                    variant:"ghost",
-                        size: "icon" ,
-                        className: 
-                        "absolute top-0 right-0  hover:text-white hover:bg-red-500 dark:hover:text-white dark:hover:bg-red-500 transition-colors"
+                        variant: "ghost",
+                        size: "icon",
+                        className:
+                            "absolute top-0 right-0  hover:text-white hover:bg-red-500 dark:hover:text-white dark:hover:bg-red-500 transition-colors"
                     })}
                 >
-                  <X className='h-6 w-6' />
+                    <X className='h-6 w-6' />
                 </Link>
                 <CardTitle>Welcome Back</CardTitle>
             </CardHeader>
             <CardContent>
+                {serverError && (
+                    <p className="text-sm text-red-500 mb-4">{serverError}</p>
+                )}
+
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                     <FieldGroup>
-                        <Controller 
+                        <Controller
                             name="email"
                             control={form.control}
-                            render={({ field, fieldState }) =>(
+                            render={({ field, fieldState }) => (
                                 <Field>
                                     <FieldLabel>Email</FieldLabel>
                                     <Input
-                                    aria-invalid={fieldState.invalid}
-                                    placeholder="Email" type="email" {...field} />
+                                        aria-invalid={fieldState.invalid}
+                                        placeholder="Email" type="email" {...field} />
                                     {fieldState.invalid && (
                                         <FieldError errors={[fieldState.error]} />
                                     )}
@@ -61,15 +84,15 @@ export default function Sign_Up(){
                             )}
                         />
 
-                        <Controller 
+                        <Controller
                             name="password"
                             control={form.control}
-                            render={({ field, fieldState }) =>(
+                            render={({ field, fieldState }) => (
                                 <Field>
                                     <FieldLabel>Password</FieldLabel>
-                                    <Input 
-                                    aria-invalid={fieldState.invalid}
-                                    placeholder="Password" type="password" {...field} />
+                                    <Input
+                                        aria-invalid={fieldState.invalid}
+                                        placeholder="Password" type="password" {...field} />
                                     {fieldState.invalid && (
                                         <FieldError errors={[fieldState.error]} />
                                     )}
@@ -86,16 +109,18 @@ export default function Sign_Up(){
                             </Link>
                         </div>
 
-                        <Button type="submit">Login</Button>
+                        <Button type="submit" disabled={isLoading}>
+                            {isLoading ? "Logging in..." : "Login"}
+                        </Button>
 
                         <p className="text-center text-sm text-muted-foreground">
                             Don't have an account?{" "}
-                            <Link href="/auth/register" className="text-primary hover:text-red-500  hover:underline">
+                            <Link href="/register" className="text-primary hover:text-red-500  hover:underline">
                                 Register
                             </Link>
                         </p>
                     </FieldGroup>
-                    
+
                 </form>
             </CardContent>
         </Card>

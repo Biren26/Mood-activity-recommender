@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Felto",
   description: "Mood-based activity recommender",
   icons:{
-    icon:"/logo/felto.png"
+    icon:"/felto.png"
   }
 };
 
