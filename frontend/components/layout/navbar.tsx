@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { buttonVariants, Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-
+import { useAuth } from "@/contexts/AuthContext";
 
 import {
   Sheet,
@@ -19,21 +19,22 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function Navbar() {
   // Toggle this true/false to switch between logged-in and logged-out views
-  const isLoggedIn = true;
+  const { user } = useAuth();
+  const isLoggedIn = !!user;
 
   return (
     <nav className="fixed top-0 w-full px-8 py-4 flex items-center justify-between bg-surface-container-lowest border-b border-surface-variant z-40">
-        <div className="flex items-center gap-8">
+      <div className="flex items-center gap-8">
         <div className="flex items-center">
           <Link href="/" className="flex items-center gap-2">
-             <Image
-                  src="/felto.png"
-                  alt="Felto logo"
-                  width={40}
-                  height={40}
-                  priority
-              />
-             <span className="text-3xl font-medium tracking-tight font-display text-black dark:text-white">Felto</span>
+            <Image
+              src="/felto.png"
+              alt="Felto logo"
+              width={40}
+              height={40}
+              priority
+            />
+            <span className="text-3xl font-medium tracking-tight font-display text-black dark:text-white">Felto</span>
           </Link>
         </div>
 
@@ -80,7 +81,13 @@ export function Navbar() {
               }>
                 <Avatar className="w-full h-full">
                   <AvatarImage src="https://ui-avatars.com/api/?name=Alex+Morgan&background=005da7&color=fff" />
-                  <AvatarFallback>AM</AvatarFallback>
+                  <AvatarFallback>
+                    {user?.name
+                      ?.split(" ")
+                      .map(n => n[0])
+                      .join("")
+                      .slice(0, 2)}
+                  </AvatarFallback>
                 </Avatar>
               </SheetTrigger>
               <SheetContent className="w-[320px] p-0 flex flex-col bg-surface-container-lowest border-l-surface-variant text-on-surface">
@@ -88,11 +95,17 @@ export function Navbar() {
                   <div className="flex items-center gap-4">
                     <Avatar className="w-14 h-14 border border-surface-variant">
                       <AvatarImage src="https://ui-avatars.com/api/?name=Alex+Morgan&background=005da7&color=fff" />
-                      <AvatarFallback>AM</AvatarFallback>
+                      <AvatarFallback>
+                        {user?.name
+                          ?.split(" ")
+                          .map(n => n[0])
+                          .join("")
+                          .slice(0, 2)}
+                      </AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col overflow-hidden">
-                      <SheetTitle className="font-display text-lg text-on-surface truncate">Alex Morgan</SheetTitle>
-                      <span className="font-body text-sm text-on-surface-variant truncate">alex.morgan@example.com</span>
+                      <SheetTitle className="font-display text-lg text-on-surface truncate">{user?.name}</SheetTitle>
+                      <span className="font-body text-sm text-on-surface-variant truncate">{user?.email}</span>
                     </div>
                   </div>
                 </SheetHeader>
