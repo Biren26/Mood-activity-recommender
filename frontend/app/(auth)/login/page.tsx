@@ -9,16 +9,23 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { loginUser } from "@/services/authService";
+import { getCurrentUser, loginUser } from "@/services/authService";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/contexts/AuthContext";
+
+type LoginFormValues = {
+    email: string;
+    password: string;
+};
 
 export default function Sign_Up() {
     const router = useRouter();
+    const { setUser } = useAuth();
     const [serverError, setServerError] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
 
-    const form = useForm({
+    const form = useForm<LoginFormValues>({
         resolver: zodResolver(LoginSchema),
         mode: "onChange",
         defaultValues: {
@@ -27,7 +34,7 @@ export default function Sign_Up() {
         },
     });
 
-    const onSubmit = async (data) => {
+    const onSubmit = async (data: LoginFormValues) => {
         setServerError(null);
         setIsLoading(true);
 
@@ -36,10 +43,13 @@ export default function Sign_Up() {
                 email: data.email,
                 password: data.password,
             });
-            router.push("/");   // redirect on success
-        } catch (err: any) {
-            // FastAPI sends error as { detail: "..." }
-            setServerError(err.response?.data?.detail || "Login failed. Try again.");
+
+            const currentUser = await getCurrentUser();
+            setUser(currentUser);
+            router.push("/");
+        } catch (error: unknown) {
+            const detail = (error as { response?: { data?: { detail?: string } } }).response?.data?.detail;
+            setServerError(detail || "Login failed. Try again.");
         } finally {
             setIsLoading(false);
         }

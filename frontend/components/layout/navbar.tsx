@@ -1,11 +1,13 @@
 "use client";
 
-import { Bell, User, Settings, Info, CircleHelp, LogOut, Moon, Mail, CircleUser } from "lucide-react";
+import { Bell, User, Settings, Info, CircleHelp, LogOut, Mail, CircleUser } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { buttonVariants, Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useAuth } from "@/contexts/AuthContext";
+import { useRouter } from "next/navigation";
+import { logoutUser } from "@/services/authService";
 
 import {
   Sheet,
@@ -18,12 +20,27 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function Navbar() {
-  // Toggle this true/false to switch between logged-in and logged-out views
-  const { user } = useAuth();
+  const router = useRouter();
+  const { user, setUser } = useAuth();
   const isLoggedIn = !!user;
 
+  const initials = user?.name
+    ?.split(" ")
+    .map((namePart) => namePart[0])
+    .join("")
+    .slice(0, 2) || "U";
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+    } finally {
+      setUser(null);
+      router.push("/login");
+    }
+  };
+
   return (
-    <nav className="fixed top-0 w-full px-8 py-4 flex items-center justify-between bg-surface-container-lowest border-b border-surface-variant z-40">
+    <nav className="fixed top-0 w-full px-8 py-4 flex items-center justify-between bg-white dark:bg-zinc-950 border-b  border-surface-variant z-40">
       <div className="flex items-center gap-8">
         <div className="flex items-center">
           <Link href="/" className="flex items-center gap-2">
@@ -38,7 +55,6 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Dashboard link from TopNav - Only visible if logged in */}
         {isLoggedIn && (
           <div className="hidden md:flex gap-6 h-full items-center mt-2">
             <Link
@@ -52,7 +68,6 @@ export function Navbar() {
       </div>
 
       <div className="flex items-center gap-5">
-        {/* Public view links - Only visible if logged out */}
         {!isLoggedIn && (
           <>
             <Link className={buttonVariants({ variant: "ghost" })} href="/contact">Contact us</Link>
@@ -60,7 +75,6 @@ export function Navbar() {
           </>
         )}
 
-        {/* Notification from TopNav - Only visible if logged in */}
         {isLoggedIn && (
           <button className="text-on-surface-variant hover:text-primary transition-colors duration-200 ml-2">
             <Bell className="w-6 h-6" />
@@ -71,37 +85,25 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           {isLoggedIn ? (
-            /* Profile Sheet replaces Login/Sign Up when logged in */
             <Sheet>
               <SheetTrigger render={
                 <button
                   id="profileTrigger"
+                  type="button"
                   className="relative rounded-full overflow-hidden w-10 h-10 border-2 border-transparent focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-transform active:scale-95"
                 />
               }>
                 <Avatar className="w-full h-full">
-                  <AvatarImage src="https://ui-avatars.com/api/?name=Alex+Morgan&background=005da7&color=fff" />
-                  <AvatarFallback>
-                    {user?.name
-                      ?.split(" ")
-                      .map(n => n[0])
-                      .join("")
-                      .slice(0, 2)}
-                  </AvatarFallback>
+                  <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.name || "User"}&background=005da7&color=fff`} />
+                  <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
               </SheetTrigger>
               <SheetContent className="w-[320px] p-0 flex flex-col bg-surface-container-lowest border-l-surface-variant text-on-surface">
                 <SheetHeader className="p-6 border-b border-surface-variant text-left space-y-0">
                   <div className="flex items-center gap-4">
                     <Avatar className="w-14 h-14 border border-surface-variant">
-                      <AvatarImage src="https://ui-avatars.com/api/?name=Alex+Morgan&background=005da7&color=fff" />
-                      <AvatarFallback>
-                        {user?.name
-                          ?.split(" ")
-                          .map(n => n[0])
-                          .join("")
-                          .slice(0, 2)}
-                      </AvatarFallback>
+                      <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.name || "User"}&background=005da7&color=fff`} />
+                      <AvatarFallback>{initials}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col overflow-hidden">
                       <SheetTitle className="font-display text-lg text-on-surface truncate">{user?.name}</SheetTitle>
@@ -160,7 +162,11 @@ export function Navbar() {
                   </a>
                 </nav>
                 <div className="p-2 border-t border-surface-variant mb-4">
-                  <button className="w-full flex items-center justify-center px-4 py-2 rounded-lg font-body font-semibold text-sm text-error hover:bg-error-container/50 transition-colors duration-200">
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full flex items-center justify-center px-4 py-2 rounded-lg font-body font-semibold text-sm text-error hover:bg-error-container/50 transition-colors duration-200"
+                  >
                     <LogOut className="w-5 h-5 mr-2" />
                     Logout
                   </button>
@@ -168,7 +174,6 @@ export function Navbar() {
               </SheetContent>
             </Sheet>
           ) : (
-            /* Sign up alternative when logged out */
             <Link href="/login" className="flex items-center gap-2 group">
               <CircleUser className="w-6 h-6 text-gray-700 group-hover:text-black transition" />
               <span className="text-sm font-medium text-gray-700 group-hover:text-black transition">Sign up</span>

@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "zod";
 
 export const SignUpSchema = z
   .object({
@@ -7,7 +7,7 @@ export const SignUpSchema = z
       .min(3, { message: "Username must be at least 3 characters" })
       .max(30, { message: "Username must be at most 30 characters" }),
 
-    email: z.email({ message: "Please enter a valid email address" }),
+    email: z.string().email({ message: "Please enter a valid email address" }),
 
     password: z
       .string()
@@ -22,4 +22,4 @@ export const SignUpSchema = z
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],
-  }); 
+  });

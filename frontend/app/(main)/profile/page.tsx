@@ -2,14 +2,36 @@
 
 import { motion } from "motion/react";
 import { Camera } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
+import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
 
 export default function ProfileSettings() {
   const router = useRouter();
+  const { user } = useAuth();
+  const isLoggedIn = !!user;
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    const nameParts = user?.name?.trim().split(/\s+/) ?? [];
+    setFirstName(nameParts[0] ?? "");
+    setLastName(nameParts.slice(1).join(" ") ?? "");
+    setEmail(user?.email ?? "");
+  }, [user?.name, user?.email]);
+
+  const initials = user?.name
+    ?.split(" ")
+    .map((namePart) => namePart[0])
+    .join("")
+    .slice(0, 2) || "U";
 
   const handleCancel = () => {
     router.push("/");
@@ -37,8 +59,8 @@ export default function ProfileSettings() {
         <section className="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-6 flex flex-col md:flex-row items-center gap-6">
           <div className="relative group cursor-pointer">
             <Avatar className="w-32 h-32 border-4 border-surface shadow-sm">
-              <AvatarImage src="https://ui-avatars.com/api/?name=Alex+Morgan&background=005da7&color=fff" />
-              <AvatarFallback>AM</AvatarFallback>
+              <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.name || "User"}&background=005da7&color=fff`} />
+              <AvatarFallback>{initials}</AvatarFallback>
             </Avatar>
             <div className="absolute inset-0 bg-on-background/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
               <Camera className="w-8 h-8 text-on-secondary" />
@@ -46,9 +68,9 @@ export default function ProfileSettings() {
           </div>
           <div className="text-center md:text-left flex-1">
             <h2 className="font-display font-semibold text-lg text-on-surface mb-1">Profile Picture</h2>
-            <p className="font-body text-sm text-on-surface-variant mb-4">Upload a high-res image. JPG or PNG under 5MB.</p>
+            <p className="font-body text-sm text-on-surface-variant mb-4">Upload a image under  5MB.</p>
             <div className="flex gap-2 justify-center md:justify-start">
-              <Button className="h-12 px-4 rounded-lg bg-primary text-primary-foreground font-body font-semibold hover:bg-primary/90 transition-colors shadow-sm">
+              <Button className="h-12 px-4 rounded-lg bg-primary text-primary-foreground font-body font-semibold border-outline-variant  hover:bg-primary/90 transition-colors shadow-sm">
                 Upload New
               </Button>
               <Button variant="outline" className="h-12 px-4 rounded-lg border-outline-variant text-on-surface-variant font-body font-semibold hover:bg-surface-container-low transition-colors">
@@ -66,7 +88,8 @@ export default function ProfileSettings() {
               <Input
                 id="firstName"
                 type="text"
-                defaultValue="Alex"
+                value={firstName}
+                onChange={(event) => setFirstName(event.target.value)}
                 className="border-outline-variant rounded-lg p-2 font-body text-sm text-on-surface h-12 focus-visible:ring-primary focus-visible:ring-offset-0 focus:border-primary transition-all shadow-none"
               />
             </div>
@@ -75,7 +98,8 @@ export default function ProfileSettings() {
               <Input
                 id="lastName"
                 type="text"
-                defaultValue="Morgan"
+                value={lastName}
+                onChange={(event) => setLastName(event.target.value)}
                 className="border-outline-variant rounded-lg p-2 font-body text-sm text-on-surface h-12 focus-visible:ring-primary focus-visible:ring-offset-0 focus:border-primary transition-all shadow-none"
               />
             </div>
@@ -84,7 +108,8 @@ export default function ProfileSettings() {
               <Input
                 id="email"
                 type="email"
-                defaultValue="alex.morgan@example.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 className="border-outline-variant rounded-lg p-2 font-body text-sm text-on-surface h-12 focus-visible:ring-primary focus-visible:ring-offset-0 focus:border-primary transition-all shadow-none"
               />
             </div>
@@ -93,7 +118,7 @@ export default function ProfileSettings() {
               <Input
                 id="mobile"
                 type="tel"
-                defaultValue="+1 (555) 123-4567"
+                defaultValue="978123-4567"
                 className="border-outline-variant rounded-lg p-2 font-body text-sm text-on-surface h-12 focus-visible:ring-primary focus-visible:ring-offset-0 focus:border-primary transition-all shadow-none"
               />
             </div>
@@ -108,17 +133,19 @@ export default function ProfileSettings() {
               />
             </div>
             <div className="md:col-span-2 flex justify-end gap-4 mt-2 pt-6 border-t border-surface-container-high">
+              {/* Cancel Action Button wrapper */}
               <Button
-                type="button"
+                asChild
                 variant="ghost"
-                onClick={handleCancel}
-                className="text-on-surface-variant font-body font-semibold text-sm px-4 h-12 hover:text-on-surface transition-colors"
+                className="h-12 px-4 text-on-surface-variant border-outline-variant  font-body font-semibold text-sm hover:text-on-surface hover:bg-surface-container-low transition-colors"
               >
-                Cancel
+                <Link href="/">Cancel</Link>
               </Button>
+
+              {/* Save Changes Form Submission Button wrap */}
               <Button
-                type="submit"
-                className="bg-primary text-on-primary font-body font-semibold text-sm rounded-lg px-6 h-12 hover:bg-primary/90 transition-colors shadow-sm"
+                type="submit" // Using actual form submission execution triggers handleSave natively
+                className="h-12 px-6 rounded-lg bg-primary text-primary-foreground border-outline-variant  font-body font-semibold text-sm hover:bg-primary/90 transition-colors shadow-sm"
               >
                 Save Changes
               </Button>
