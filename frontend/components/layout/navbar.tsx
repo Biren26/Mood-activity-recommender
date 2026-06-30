@@ -124,16 +124,16 @@ export function Navbar() {
                     </div>
                     <span className="font-body font-semibold text-sm flex-1 pointer-events-none">Profile</span>
                   </SheetClose>
-                  <a
-                    href="#"
+                  <Link
+                    href="/Settings"
                     className="flex items-center px-6 py-4 mx-2 rounded-lg hover:bg-surface-container-high hover:translate-x-1 transition-all group cursor-pointer text-on-surface"
                   >
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container mr-4 group-hover:bg-primary-container/10 transition-colors">
                       <Settings className="w-5 h-5 text-on-surface-variant group-hover:text-primary transition-colors" />
                     </div>
                     <span className="font-body font-semibold text-sm flex-1">Settings</span>
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="/contact"
                     className="flex items-center px-6 py-4 mx-2 rounded-lg hover:bg-surface-container-high hover:translate-x-1 transition-all group cursor-pointer text-on-surface"
                   >
@@ -141,8 +141,8 @@ export function Navbar() {
                       <Mail className="w-5 h-5 text-on-surface-variant group-hover:text-primary transition-colors" />
                     </div>
                     <span className="font-body font-semibold text-sm flex-1">Contact us</span>
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="/about"
                     className="flex items-center px-6 py-4 mx-2 rounded-lg hover:bg-surface-container-high hover:translate-x-1 transition-all group cursor-pointer text-on-surface"
                   >
@@ -150,16 +150,16 @@ export function Navbar() {
                       <Info className="w-5 h-5 text-on-surface-variant group-hover:text-primary transition-colors" />
                     </div>
                     <span className="font-body font-semibold text-sm flex-1">About</span>
-                  </a>
-                  <a
-                    href="#"
+                  </Link>
+                  <Link
+                    href="/Help"
                     className="flex items-center px-6 py-4 mx-2 rounded-lg hover:bg-surface-container-high hover:translate-x-1 transition-all group cursor-pointer text-on-surface"
                   >
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container mr-4 group-hover:bg-primary-container/10 transition-colors">
                       <CircleHelp className="w-5 h-5 text-on-surface-variant group-hover:text-primary transition-colors" />
                     </div>
                     <span className="font-body font-semibold text-sm flex-1">Help</span>
-                  </a>
+                  </Link>
                 </nav>
                 <div className="p-2 border-t border-surface-variant mb-4">
                   <button
