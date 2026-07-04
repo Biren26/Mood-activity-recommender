@@ -14,7 +14,7 @@ import journalImg from '@/src/assessts/images/journal1.jpg';
 import studyImg from '@/src/assessts/images/study.jpg';
 import exerciseImg from '@/src/assessts/images/exercise1.jpg';
 import meditationImg from '@/src/assessts/images/meditation1.jpg';
-import footerImg from '@/src/assessts/images/footer.png';
+import footerImg from '@/src/assessts/images/footer.jpg';
 
 const MOODS = [
   { label: "Happy", emoji: "😀", color: "bg-amber-100/50 text-amber-900 border-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-800" },
@@ -160,7 +160,7 @@ export default function Home() {
         {/* SECTION 4: RECOMMENDATIONS */}
         <div className="mt-4 flex flex-col gap-4">
           <div className="flex items-center justify-between px-2">
-            <h2 className="font-bold text-xl text-stone-900 dark:text-stone-100 tracking-tight">Recommended for you</h2>
+            <h2 className="font-bold text-xl text-stone-900 dark:text-stone-100 tracking-tight">Explore Popular Activities</h2>
             <button className="text-[#F26532] font-medium text-sm flex items-center hover:underline group">
               View all
               <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -214,12 +214,12 @@ export default function Home() {
               </div>
             </div>
             
-            <div className="relative w-48 h-32 sm:w-56 sm:h-40 lg:w-72 lg:h-48 flex-shrink-0 mix-blend-multiply dark:mix-blend-normal opacity-90 dark:opacity-80">
+            <div className="relative w-48 h-24 sm:w-56 sm:h-40 lg:w-72 lg:h-40 flex-shrink-0 mix-blend-multiply dark:mix-blend-normal opacity-90 dark:opacity-80">
               <Image
                 src={footerImg}
                 alt="Candle, stones and plant"
                 fill
-                className="object-contain object-right"
+                className="object-contain sm-object-right "
               />
             </div>
           </CardContent>

@@ -175,9 +175,13 @@ export function Navbar() {
             </Sheet>
           ) : (
             <Link href="/login" className="flex items-center gap-2 group">
-              <CircleUser className="w-6 h-6 text-gray-700 group-hover:text-black transition" />
-              <span className="text-sm font-medium text-gray-700 group-hover:text-black transition">Sign up</span>
+              <CircleUser className="w-6 h-6 text-gray-700 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white transition" />
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white transition">Sign up</span>
             </Link>
+            // <Link href="/login" className="flex items-center gap-2 group">
+            //   <CircleUser className="w-6 h-6 text-gray-700 group-hover:text-black transition" />
+            //   <span className="text-sm font-medium text-gray-700 group-hover:text-black transition">Sign up</span>
+            // </Link>
           )}
         </div>
       </div>

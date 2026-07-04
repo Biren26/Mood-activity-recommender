@@ -14,7 +14,7 @@ import journalImg from '@/src/assessts/images/journal1.jpg';
 import studyImg from '@/src/assessts/images/study.jpg';
 import exerciseImg from '@/src/assessts/images/exercise1.jpg';
 import meditationImg from '@/src/assessts/images/meditation1.jpg';
-import footerImg from '@/src/assessts/images/footer.png';
+import footerImg from '@/src/assessts/images/footer.jpg';
 
 const MOODS = [
   { label: "Happy", emoji: "😀", color: "bg-amber-100/50 text-amber-900 border-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-800" },
@@ -49,15 +49,15 @@ export default function Home() {
 
   return (
     <main className="min-h-screen pb-12 w-full max-w-4xl mx-auto px-4 sm:px-6">
-      
+
       {/* SECTION 1: HERO SECTION */}
       <section className="pt-6 sm:pt-8 mb-6">
         <div className="relative w-full h-[480px] sm:h-[400px] rounded-[32px] overflow-hidden flex flex-col sm:flex-row shadow-sm border border-stone-200/50 dark:border-stone-800/50 bg-white dark:bg-stone-900 group">
           {/* Background Image Container */}
           <div className="absolute inset-0 w-full h-full">
-            <Image 
-              src={heroImg} 
-              alt="Peaceful sunset landscape" 
+            <Image
+              src={heroImg}
+              alt="Peaceful sunset landscape"
               fill
               className="object-cover object-[center_30%] dark:opacity-80"
               priority
@@ -70,7 +70,7 @@ export default function Home() {
           <div className="relative z-10 flex flex-col justify-between sm:justify-center p-8 sm:p-12 w-full sm:w-[55%] h-full">
             <div>
               <h1 className="font-serif text-5xl sm:text-6xl text-stone-900 dark:text-stone-100 leading-[1.1] tracking-tight mb-4 drop-shadow-sm">
-                How are you <br/>
+                How are you <br />
                 <span className="text-[#F26532] italic pr-2">feeling</span> today?
               </h1>
               <p className="text-stone-600/90 dark:text-stone-400 text-lg max-w-[280px] sm:max-w-md leading-relaxed font-medium">
@@ -82,12 +82,12 @@ export default function Home() {
       </section>
 
       <div className="flex flex-col gap-6">
-        
+
         {/* SECTION 2: MOOD SELECTION */}
         <Card className="rounded-[32px] border-none shadow-sm overflow-hidden bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm">
           <CardContent className="p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
             <h2 className="font-semibold text-lg text-stone-900 dark:text-stone-100 whitespace-nowrap pl-2 sm:pl-0">I feel...</h2>
-            
+
             <ScrollArea className="w-full">
               <div className="flex w-max space-x-3 p-1">
                 {MOODS.map((mood) => {
@@ -96,11 +96,10 @@ export default function Home() {
                     <button
                       key={mood.label}
                       onClick={() => setSelectedMood(mood.label)}
-                      className={`flex items-center gap-2 px-5 py-3 rounded-full transition-all duration-300 border ${
-                        isSelected 
-                          ? mood.color 
-                          : "bg-white dark:bg-stone-950 border-stone-100 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-stone-300 dark:hover:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-900 shadow-sm"
-                      }`}
+                      className={`flex items-center gap-2 px-5 py-3 rounded-full transition-all duration-300 border ${isSelected
+                        ? mood.color
+                        : "bg-white dark:bg-stone-950 border-stone-100 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-stone-300 dark:hover:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-900 shadow-sm"
+                        }`}
                     >
                       <span className="text-xl">{mood.emoji}</span>
                       <span className="font-medium text-sm">{mood.label}</span>
@@ -118,7 +117,7 @@ export default function Home() {
           <CardContent className="p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center gap-8 justify-between">
             <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8 w-full lg:w-auto">
               <h2 className="font-semibold text-lg text-stone-900 dark:text-stone-100 pl-1 sm:pl-0">How intense?</h2>
-              
+
               <div className="flex items-center gap-3 sm:gap-4 pl-1 sm:pl-0">
                 {[1, 2, 3, 4, 5].map((num) => {
                   const isSelected = selectedIntensity === num;
@@ -126,11 +125,10 @@ export default function Home() {
                     <button
                       key={num}
                       onClick={() => setSelectedIntensity(num)}
-                      className={`flex items-center justify-center w-12 h-12 rounded-full font-medium text-lg transition-all duration-300 shadow-sm border ${
-                        isSelected
-                          ? "bg-[#F26532] text-white border-[#F26532] scale-110 shadow-md shadow-[#F26532]/20"
-                          : "bg-white dark:bg-stone-950 text-stone-600 dark:text-stone-400 border-stone-100 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-900"
-                      }`}
+                      className={`flex items-center justify-center w-12 h-12 rounded-full font-medium text-lg transition-all duration-300 shadow-sm border ${isSelected
+                        ? "bg-[#F26532] text-white border-[#F26532] scale-110 shadow-md shadow-[#F26532]/20"
+                        : "bg-white dark:bg-stone-950 text-stone-600 dark:text-stone-400 border-stone-100 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-900"
+                        }`}
                     >
                       {num}
                     </button>
@@ -166,15 +164,15 @@ export default function Home() {
               <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
-          
+
           <ScrollArea className="w-full -mx-4 px-4 sm:mx-0 sm:px-0">
             <div className="flex space-x-4 sm:space-x-6 pb-6 pt-2 pr-4">
               {RECOMMENDATIONS.map((rec, i) => (
                 <div key={i} className="flex-none w-[240px] sm:w-[280px] group cursor-pointer">
                   <div className="rounded-[28px] bg-white dark:bg-stone-900 p-3 shadow-sm border border-stone-100 dark:border-stone-800 transition-all duration-300 hover:shadow-md hover:border-stone-200 dark:hover:border-stone-700 flex flex-col gap-4 h-full">
                     <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-950">
-                      <Image 
-                        src={rec.img} 
+                      <Image
+                        src={rec.img}
                         alt={rec.title}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105 dark:opacity-90"
@@ -213,13 +211,12 @@ export default function Home() {
                 <p className="text-stone-500 dark:text-stone-400 font-medium sm:text-lg">Take a moment for yourself today.</p>
               </div>
             </div>
-            
+
             <div className="relative w-full max-w-[340px]  h-full sm:w-72 sm:h-48 flex-shrink-0 mix-blend-multiply dark:mix-blend-normal opacity-90 dark:opacity-80">
               <Image
                 src={footerImg}
-                alt="Candle, stones and plant"
                 fill
-                className="object-contain object-right"
+                className="object-contain"
               />
             </div>
           </CardContent>
