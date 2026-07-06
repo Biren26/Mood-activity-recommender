@@ -1,5 +1,14 @@
 export type Mood = "happy" | "calm" | "sad" | "anxious" | "tired" | "focused" | "stressed"
 
+export interface Activity {
+  id: string
+  name: string
+  category: string
+  description: string
+  duration_minutes: number
+  intensity_level: "low" | "medium" | "high"
+}
+
 export interface MoodOption {
   key: Mood
   label: string
