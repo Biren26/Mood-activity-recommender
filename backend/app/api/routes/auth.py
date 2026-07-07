@@ -7,10 +7,6 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut)
 def register_user(user: UserCreate):
-    # print("Received user:", user)
-    # print("Password length:", len(user.password))
-    # print("Password:", user.password)
-    # check if email already exists
     existing = get_user_by_email(user.email)
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")

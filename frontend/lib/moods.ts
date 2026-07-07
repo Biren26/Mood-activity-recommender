@@ -1,4 +1,5 @@
 import { MoodOption } from "@/types/activity";
+import type { StaticImageData } from "next/image"
 
 import yogaImg from "@/assets/images/yoga.png";
 import meditationImg from "@/assets/images/meditation.jpg";
@@ -13,98 +14,33 @@ import sleepImg from "@/assets/images/sleep.jpg";
 import creativeImg from "@/assets/images/creative.jpg";
 
 export const MOODS: MoodOption[] = [
-  {
-    key: "happy",
-    label: "Happy",
-    icon: "☀️",
-    border: "#E8603C",
-    bg: "#FAEADA",
-    text: "#8B3A1A",
-  },
-  {
-    key: "calm",
-    label: "Calm",
-    icon: "🍃",
-    border: "#1D9E75",
-    bg: "#E1F5EE",
-    text: "#085041",
-  },
-  {
-    key: "stressed",
-    label: "Stressed",
-    icon: "⚡",
-    border: "#D85A30",
-    bg: "#FAECE7",
-    text: "#712B13",
-  },
-  {
-    key: "sad",
-    label: "Sad",
-    icon: "☁️",
-    border: "#7A5C4A",
-    bg: "#F5EDE6",
-    text: "#3D2010",
-  },
-  {
-    key: "tired",
-    label: "Tired",
-    icon: "🌙",
-    border: "#7F77DD",
-    bg: "#EEEDFE",
-    text: "#26215C",
-  },
-  {
-    key: "anxious",
-    label: "Anxious",
-    icon: "🌊",
-    border: "#D4537E",
-    bg: "#FBEAF0",
-    text: "#4B1528",
-  },
-  {
-    key: "focused",
-    label: "Focused",
-    icon: "🧠",
-    border: "#378ADD",
-    bg: "#E6F1FB",
-    text: "#042C53",
-  },
-];
-
-export const INTENSITY_LABELS = {
-  1: "Very mild",
-  2: "Mild",
-  3: "Moderate",
-  4: "Strong",
-  5: "Very strong",
-};
-
-export const ACTIVITY_IMAGES: Record<string, any> = {
-  exercise: exerciseImg,
+  { key: "happy", label: "Happy", emoji: "😀", color: "bg-amber-100/50 text-amber-900 border-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-800" },
+  { key: "calm", label: "Calm", emoji: "😌", color: "bg-emerald-100/50 text-emerald-900 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-200 dark:border-emerald-800" },
+  { key: "stressed", label: "Stressed", emoji: "😰", color: "bg-blue-100/50 text-blue-900 border-blue-200 dark:bg-blue-900/30 dark:text-blue-200 dark:border-blue-800" },
+  { key: "sad", label: "Sad", emoji: "😢", color: "bg-indigo-100/50 text-indigo-900 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-200 dark:border-indigo-800" },
+  { key: "tired", label: "Tired", emoji: "😴", color: "bg-orange-100/50 text-orange-900 border-orange-200 dark:bg-orange-900/30 dark:text-orange-200 dark:border-orange-800" },
+  { key: "anxious", label: "Anxious", emoji: "😨", color: "bg-red-100/50 text-red-900 border-red-200 dark:bg-red-900/30 dark:text-red-200 dark:border-red-800" },
+  { key: "focused", label: "Focused", emoji: "🎯", color: "bg-stone-100/50 text-stone-900 border-stone-200 dark:bg-stone-800/50 dark:text-stone-300 dark:border-stone-700" },
+]
+ 
+export const INTENSITIES = [
+  { value: 1, label: "Mild • barely noticeable" },
+  { value: 2, label: "Slight • a little bit" },
+  { value: 3, label: "Moderate • somewhat" },
+  { value: 4, label: "Strong • quite impactful" },
+  { value: 5, label: "Severe • very intense" },
+]
+ 
+export const ACTIVITY_IMAGES: Record<string, StaticImageData> = {
   yoga: yogaImg,
-  meditation: meditationImg,
   music: musicImg,
-  study: studyImg,
   journaling: journalImg,
-  social: socialImg,
+  study: studyImg,
+  exercise: exerciseImg,
+  meditation: meditationImg,
   breathing: breathingImg,
-  grounding: natureImg,
-  nature_walk: natureImg,
-  rest: sleepImg,
+  nature: natureImg,
+  social: socialImg,
+  sleep: sleepImg,
   creative: creativeImg,
-};
-
-export const ACTIVITY_COLORS = {
-  exercise: "from-orange-200 to-orange-50",
-  yoga: "from-green-200 to-green-50",
-  meditation: "from-purple-200 to-purple-50",
-  music: "from-pink-200 to-pink-50",
-  study: "from-blue-200 to-blue-50",
-  journaling: "from-yellow-200 to-yellow-50",
-  social: "from-lime-200 to-lime-50",
-  breathing: "from-teal-200 to-teal-50",
-  grounding: "from-emerald-200 to-emerald-50",
-  nature_walk: "from-green-200 to-green-50",
-  rest: "from-indigo-200 to-indigo-50",
-  creative: "from-amber-200 to-amber-50",
-};
+}
