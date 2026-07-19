@@ -1,7 +1,7 @@
 "use client";
 
 import { Mood } from "@/types/activity";
-import { MOODS, INTENSITY_LABELS } from "@/lib/moods";
+import { MOODS, INTENSITIES } from "@/lib/moods";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
@@ -53,7 +53,7 @@ export default function MoodSelector({
                 }
               `}
             >
-              <span>{mood.icon}</span>
+              <span>{mood.emoji}</span>
               <span>{mood.label}</span>
             </button>
           ))}
@@ -91,11 +91,7 @@ export default function MoodSelector({
         </div>
 
         <p className="text-sm text-muted-foreground mt-3">
-          {
-            INTENSITY_LABELS[
-              intensity as keyof typeof INTENSITY_LABELS
-            ]
-          }
+          {INTENSITIES.find((item) => item.value === intensity)?.label}
         </p>
       </div>
 

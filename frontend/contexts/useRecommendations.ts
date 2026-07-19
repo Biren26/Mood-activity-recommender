@@ -11,9 +11,7 @@ export function useRecommendations() {
     setLoading(true)
     setError(null)
     try {
-      // TODO: replace with real user ID from your auth context
-      const userId = "00000000-0000-0000-0000-000000000001"
-      const result = await fetchRecommendations(mood, intensity, userId)
+      const result = await fetchRecommendations(mood, intensity)
       setData(result)
     } catch {
       setError("Could not load recommendations. Please try again.")

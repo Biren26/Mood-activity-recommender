@@ -12,10 +12,12 @@ export interface Activity {
 export interface MoodOption {
   key: Mood
   label: string
-  icon: string
-  border: string
-  bg: string
-  text: string
+  emoji: string
+  color: string
+  icon?: string
+  border?: string
+  bg?: string
+  text?: string
 }
 
 export interface RecommendResponse {
