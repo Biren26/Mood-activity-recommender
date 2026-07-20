@@ -18,26 +18,21 @@ class UserLogin(BaseModel):
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id:UUID
-    name:str
-    email:EmailStr
+    id: UUID
+    name: str
+    email: EmailStr
     created_at: datetime
-    class Config: from_attributes = True
-    
+
 
 class ActivityOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: UUID
     name: str
     category: str
     description: Optional[str] = None
     duration_minutes: Optional[int] = None
     intensity_level: Optional[str] = None
- 
-    class Config:
-        from_attributes = True
- 
- 
-class RecommendRequest(BaseModel):
     mood: MoodLiteral
     intensity: int = Field(ge=1, le=5)
  

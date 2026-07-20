@@ -5,7 +5,7 @@ from sqlalchemy import select
 # Insert Data
 def create_user(name: str, email: str, password: str):
     with SessionLocal() as session:
-        user = User(name=name, email=email, password=password)
+        user = User(name=name, email=email, password_hash=password)
         session.add(user)
         session.commit()
         session.refresh(user)
