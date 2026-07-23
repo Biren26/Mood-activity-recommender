@@ -1,14 +1,27 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
-import os
-from dotenv import load_dotenv
+from sqlalchemy.orm import declarative_base, sessionmaker
 
-load_dotenv()
+from .config import get_database_url
 
 
-DATABASE_URL = os.getenv("DATABASE_URL")
-# DATABASE_URL = "sqlite:///./database.db"
+# Get database URL from configuration
+DATABASE_URL = get_database_url(async_mode=False)
 
-engine = create_engine(DATABASE_URL, echo=True)
-SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+
+# Create database engine
+engine = create_engine(
+    DATABASE_URL,
+    echo=True,
+)
+
+
+# Create database session factory
+SessionLocal = sessionmaker(
+    bind=engine,
+    autocommit=False,
+    autoflush=False,
+)
+
+
+# Base class for SQLAlchemy models
 Base = declarative_base()
