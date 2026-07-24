@@ -2,6 +2,8 @@
 
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 settings = None
@@ -14,6 +16,14 @@ def get_database_url(async_mode: bool = False) -> str:
     url = str(get_settings().DATABASE_URL).strip()
     if not url:
         return url
+
+    parsed = urlparse(url)
+    if parsed.scheme.startswith("postgresql"):
+        query_items = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        if "sslmode" not in query_items:
+            query_items["sslmode"] = "require"
+            parsed = parsed._replace(query=urlencode(query_items))
+            url = urlunparse(parsed)
 
     if async_mode:
         if url.startswith("postgresql://") and "+asyncpg" not in url:
@@ -28,7 +38,7 @@ def get_database_url(async_mode: bool = False) -> str:
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=BASE_DIR / ".env",
         extra="ignore",
     )
 
