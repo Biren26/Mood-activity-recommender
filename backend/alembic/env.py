@@ -1,5 +1,8 @@
+# alembic/env.py
 import asyncio
 from logging.config import fileConfig
+import os
+from pathlib import Path
 
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
@@ -9,6 +12,10 @@ from alembic import context
 from app.database import Base
 from app import models
 
+# Load environment variables
+from dotenv import load_dotenv
+env_path = Path(__file__).parent.parent / ".env"
+load_dotenv(env_path)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -21,30 +28,10 @@ if config.config_file_name is not None:
 
 # add your model's MetaData object here
 # for 'autogenerate' support
-# from myapp import mymodel
-# target_metadata = mymodel.Base.metadata
-# target_metadata = None
 target_metadata = Base.metadata
 
-
-# other values from the config, defined by the needs of env.py,
-# can be acquired:
-# my_important_option = config.get_main_option("my_important_option")
-# ... etc.
-
-
 def run_migrations_offline() -> None:
-    """Run migrations in 'offline' mode.
-
-    This configures the context with just a URL
-    and not an Engine, though an Engine is acceptable
-    here as well.  By skipping the Engine creation
-    we don't even need a DBAPI to be available.
-
-    Calls to context.execute() here emit the given string to the
-    script output.
-
-    """
+    """Run migrations in 'offline' mode."""
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
@@ -56,22 +43,41 @@ def run_migrations_offline() -> None:
     with context.begin_transaction():
         context.run_migrations()
 
-
 def do_run_migrations(connection: Connection) -> None:
     context.configure(connection=connection, target_metadata=target_metadata)
 
     with context.begin_transaction():
         context.run_migrations()
 
-
 async def run_async_migrations() -> None:
-    """In this scenario we need to create an Engine
-    and associate a connection with the context.
-
-    """
-
+    """Run migrations in 'online' mode with async engine."""
+    
+    # Get the database URL from environment
+    from app.core.config import get_database_url
+    database_url = get_database_url(async_mode=True)
+    
+    # IMPORTANT: Escape the URL to prevent interpolation issues
+    # Replace % with %% to escape it in config parser
+    escaped_url = database_url.replace('%', '%%')
+    
+    # Create a new config section without interpolation
+    from configparser import ConfigParser
+    import tempfile
+    
+    # Create a temporary config with the URL
+    temp_config = ConfigParser()
+    temp_config.read_dict({
+        'alembic': {
+            'sqlalchemy.url': escaped_url
+        }
+    })
+    
+    # Update the config
+    config.set_main_option("sqlalchemy.url", escaped_url)
+    
+    # Create engine directly with the URL, bypassing config interpolation
     connectable = async_engine_from_config(
-        config.get_section(config.config_ini_section, {}),
+        {'sqlalchemy.url': database_url},  # Use unescaped URL for engine
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
     )
@@ -81,12 +87,9 @@ async def run_async_migrations() -> None:
 
     await connectable.dispose()
 
-
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
-
     asyncio.run(run_async_migrations())
-
 
 if context.is_offline_mode():
     run_migrations_offline()

@@ -3,14 +3,14 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import  Mapped, mapped_column, relationship
 from sqlalchemy import String, Integer, Text,  DateTime, ForeignKey, Boolean
 from datetime import datetime
-from app.database import Base,engine
+from app.database import Base
 
 # class Base(DeclarativeBase):
 #     pass
 
 
-def create_table():
-    Base.metadata.create_all(bind=engine)
+# def create_table():
+#     Base.metadata.create_all(bind=engine)
 
 
 class User(Base):

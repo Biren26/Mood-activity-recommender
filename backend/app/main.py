@@ -1,13 +1,22 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from app.middleware import setup_middleware
-from app.models import create_table
-from app.api.routes import auth
-from app.api.routes import users
+from app.database import engine, Base
+from app.api.routes import auth, users
 
-app = FastAPI(title="Felto")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup: Create tables
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+    # Shutdown: Clean up
+    await engine.dispose()
 
-# create tables on startup
-create_table()
+app = FastAPI(
+    title="Felto",
+    lifespan=lifespan
+)
 
 # CORS for Next.js frontend
 setup_middleware(app)
