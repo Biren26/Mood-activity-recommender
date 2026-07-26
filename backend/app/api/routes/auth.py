@@ -1,50 +1,63 @@
+# app/api/routes/auth.py
 from fastapi import APIRouter, HTTPException, Response, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.schemas.user import UserCreate, UserOut, UserLogin
 from app.services.user_service import create_user, get_user_by_email
-from app.core.security import ( hash_password, verify_password, create_access_token )
+from app.core.security import hash_password, verify_password, create_access_token, set_auth_cookies
+from app.database import get_db
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut)
-def register_user(user: UserCreate):
-    existing = get_user_by_email(user.email)
+async def register_user(
+    user: UserCreate,
+    db: AsyncSession = Depends(get_db)
+):
+    existing = await get_user_by_email(db, user.email)
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")
 
-    hashed_password = hash_password(
-        user.password
-    )
-
-    db_user = create_user(user.name, user.email, hashed_password)
+    hashed_password = hash_password(user.password)
+    db_user = await create_user(db, user.name, user.email, hashed_password)
     return db_user
 
 @router.post("/login")
-def login(user:UserLogin, response:Response):
-
-    db_user = get_user_by_email(user.email)
+async def login(
+    user: UserLogin,
+    response: Response,
+    db: AsyncSession = Depends(get_db)
+):
+    db_user = await get_user_by_email(db, user.email)
 
     if not db_user:
         raise HTTPException(401, "Invalid credentials")
     
-    if not verify_password(user.password, db_user.password):
+    if not verify_password(user.password, db_user.password_hash):
         raise HTTPException(401, "Invalid credentials")
     
-    token = create_access_token(
-        {"sub": str(db_user.id)}
-    )
+    token = create_access_token({"sub": str(db_user.id)})
 
     response.set_cookie(
-        key = "access_token",
-        value = token,
-        httponly= True,
-        secure=False,
-        samesite="lax"
+        key="access_token",
+        value=token,
+        httponly=True,
+        secure=False,  # Set to True in production with HTTPS
+        samesite="lax",
+        max_age=30 * 60,  # 30 minutes
+        path="/",
     )
 
-    return {"message": "Login successful"}
+    return {
+        "message": "Login successful",
+        "user": {
+            "id": str(db_user.id),
+            "name": db_user.name,
+            "email": db_user.email
+        }
+    }
 
 @router.post("/logout")
-def logout(response: Response):
-    response.delete_cookie("access_token")
-
+async def logout(response: Response):
+    response.delete_cookie("access_token", path="/")
     return {"message": "Logged out"}
