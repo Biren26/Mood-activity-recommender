@@ -1,7 +1,8 @@
+# app/api/routes/recommend.py
 import uuid
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import func
-from sqlalchemy.orm import Session
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
 
 from app.database import get_db
@@ -16,8 +17,7 @@ from app.schemas.user import (
 
 router = APIRouter(prefix="/recommend", tags=["recommendations"])
 
-
-def _get_or_create_user(db: Session, user_id: UUID) -> User:
+async def _get_or_create_user(db: AsyncSession, user_id: UUID) -> User:
     """
     The frontend doesn't have auth wired up yet and calls the API with a
     hardcoded placeholder user_id (see hooks/useRecommendations.ts). Without
@@ -25,9 +25,14 @@ def _get_or_create_user(db: Session, user_id: UUID) -> User:
     fresh database. Once real auth exists, this becomes a no-op for real users
     (they'll already exist) and can be removed for anonymous ones.
     """
-    user = db.query(User).filter(User.id == user_id).first()
+    result = await db.execute(
+        select(User).where(User.id == user_id)
+    )
+    user = result.scalar_one_or_none()
+    
     if user:
         return user
+    
     user = User(
         id=user_id,
         name="Guest",
@@ -35,13 +40,16 @@ def _get_or_create_user(db: Session, user_id: UUID) -> User:
         password_hash="unset",
     )
     db.add(user)
-    db.flush()
+    await db.flush()
     return user
 
-
 @router.post("/", response_model=RecommendResponse)
-def get_recommendations(body: RecommendRequest, user_id: UUID, db: Session = Depends(get_db)):
-    _get_or_create_user(db, user_id)
+async def get_recommendations(
+    body: RecommendRequest,
+    user_id: UUID,
+    db: AsyncSession = Depends(get_db)
+):
+    await _get_or_create_user(db, user_id)
 
     # 1. Get ordered categories from the rule engine
     categories = get_recommended_categories(body.mood, body.intensity)
@@ -50,13 +58,16 @@ def get_recommendations(body: RecommendRequest, user_id: UUID, db: Session = Dep
     #    stuck seeing the exact same activity every time)
     activities = []
     seen_ids = set()
+    
     for cat in categories:
-        activity = (
-            db.query(Activity)
-            .filter(Activity.category == cat)
+        result = await db.execute(
+            select(Activity)
+            .where(Activity.category == cat)
             .order_by(func.random())
-            .first()
+            .limit(1)
         )
+        activity = result.scalar_one_or_none()
+        
         if activity and activity.id not in seen_ids:
             activities.append(activity)
             seen_ids.add(activity.id)
@@ -68,9 +79,13 @@ def get_recommendations(body: RecommendRequest, user_id: UUID, db: Session = Dep
         )
 
     # 3. Log the session
-    session = MoodSession(user_id=user_id, mood=body.mood, intensity=body.intensity)
+    session = MoodSession(
+        user_id=user_id,
+        mood=body.mood,
+        intensity=body.intensity
+    )
     db.add(session)
-    db.flush()
+    await db.flush()
 
     # 4. Log which activities were shown at which rank
     for rank, activity in enumerate(activities, start=1):
@@ -82,7 +97,8 @@ def get_recommendations(body: RecommendRequest, user_id: UUID, db: Session = Dep
                 rank_shown=rank,
             )
         )
-    db.commit()
+    
+    await db.commit()
 
     return RecommendResponse(
         session_id=session.id,
@@ -92,37 +108,47 @@ def get_recommendations(body: RecommendRequest, user_id: UUID, db: Session = Dep
         other_options=activities[1:],
     )
 
-
 @router.patch("/session/{session_id}/activity/{activity_id}")
-def update_activity_interaction(
+async def update_activity_interaction(
     session_id: UUID,
     activity_id: UUID,
     body: SessionActivityUpdate,
-    db: Session = Depends(get_db),
+    db: AsyncSession = Depends(get_db),
 ):
-    sa = (
-        db.query(SessionActivity)
-        .filter(
+    result = await db.execute(
+        select(SessionActivity)
+        .where(
             SessionActivity.session_id == session_id,
             SessionActivity.activity_id == activity_id,
         )
-        .first()
     )
+    sa = result.scalar_one_or_none()
+    
     if not sa:
         raise HTTPException(status_code=404, detail="Not found")
+    
     if body.was_opened is not None:
         sa.was_opened = body.was_opened
     if body.was_completed is not None:
         sa.was_completed = body.was_completed
-    db.commit()
+    
+    await db.commit()
     return {"status": "updated"}
 
-
 @router.patch("/session/{session_id}/post-mood")
-def update_post_mood(session_id: UUID, body: PostMoodUpdate, db: Session = Depends(get_db)):
-    session = db.query(MoodSession).filter(MoodSession.id == session_id).first()
+async def update_post_mood(
+    session_id: UUID,
+    body: PostMoodUpdate,
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(MoodSession).where(MoodSession.id == session_id)
+    )
+    session = result.scalar_one_or_none()
+    
     if not session:
         raise HTTPException(status_code=404, detail="Session not found")
+    
     session.post_mood_rating = body.post_mood_rating
-    db.commit()
+    await db.commit()
     return {"status": "saved", "post_mood_rating": body.post_mood_rating}
