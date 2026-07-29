@@ -52,22 +52,6 @@ const moodData = [
 export default function Dashboard() {
   return (
     <div className="flex flex-col min-h-screen bg-muted/30">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Leaf className="h-6 w-6" />
-            <span className="font-bold text-xl tracking-tight">Bloom Wellness</span>
-          </div>
-          <Avatar>
-            <AvatarImage
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNnhn6KMF3R7Cn0l_8QTGxdM9bsTLwFzGsVr-R4Jtn8w2cNtEbxAJXlrxFmYPm64bgN0rAhH4YbAgcC72bBpqJE_6RmRqizySsMK1eqoWDjXBWC8YSbrD94gI9A3IzmPfj4K7K6voWwtlmzJLWxPmoyly70BJrORAXrntqKSKO_bvdRKDiF7_eXqcZIApXeDoSYJ-l3fHVjo8D5FNZmyC6crSXZNjssbHk-XSuXMRQvyPlfmm_Z9T7MQ"
-              alt="Biren"
-            />
-            <AvatarFallback>B</AvatarFallback>
-          </Avatar>
-        </div>
-      </header>
-
       <main className="flex-1 container mx-auto px-4 py-8 space-y-8 max-w-7xl">
         {/* Greeting Section */}
         <div className="space-y-1">
@@ -308,7 +292,7 @@ export default function Dashboard() {
             </div>
             <div className="absolute right-0 top-0 bottom-0 w-1/2 grayscale contrast-125 brightness-110">
               <Image 
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoJwhhEklrSfDcpBIYvuMhhQpstNKhUFrVN0OSD4s0eNnUWAbBiBrhIuhBjNCU9Kz5lG3nnyqfTx1vQuOPY3nwslOJ1hnWHIRYLWrYyDOg4FCEEFn22-RBewdQfBET72-r5eHcSGw96EXbitq8kOrZozOlYLOZkrMhNbfLJVAM_1Ga6jWXw3Tv0Gec9B9tMgF6fcqJf_5UgV7xzO3xTiPu3obJ7RHd_enwGHF7iueCH7Nw7OVjxn_qSg"
+                src="@/assets/images/meditation.jpg"
                 alt="Relaxing"
                 fill
                 className="object-cover object-center"
@@ -356,31 +340,6 @@ export default function Dashboard() {
           </Card>
         </div>
       </main>
-
-      {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-background border-t md:hidden">
-        <button className="flex flex-col items-center justify-center text-primary px-4 py-1">
-          <Home className="h-6 w-6 mb-1" />
-          <span className="text-[10px] font-bold uppercase tracking-wider">Home</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-muted-foreground hover:text-primary transition-colors px-4 py-1">
-          <BarChart2 className="h-6 w-6 mb-1" />
-          <span className="text-[10px] font-bold uppercase tracking-wider">Insights</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-muted-foreground hover:text-primary transition-colors px-4 py-1">
-          <BookOpen className="h-6 w-6 mb-1" />
-          <span className="text-[10px] font-bold uppercase tracking-wider">Library</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-muted-foreground hover:text-primary transition-colors px-4 py-1">
-          <User className="h-6 w-6 mb-1" />
-          <span className="text-[10px] font-bold uppercase tracking-wider">Profile</span>
-        </button>
-      </nav>
-
-      {/* FAB - Hidden on desktop, visible on mobile */}
-      <button className="fixed bottom-24 right-4 w-14 h-14 rounded-2xl bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-40 md:hidden">
-        <Plus className="h-8 w-8" />
-      </button>
     </div>
   );
 }
