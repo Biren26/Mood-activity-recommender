@@ -58,8 +58,8 @@ export function Navbar() {
         {isLoggedIn && (
           <div className="hidden md:flex gap-6 h-full items-center mt-2">
             <Link
-              href="/"
-              className="text-primary font-bold font-body text-sm border-b-2 border-primary pb-1 flex items-center"
+              href="/dashboard"
+              className="text-2xl font-medium tracking-tight font-display text-black dark:text-white"
             >
               Dashboard
             </Link>

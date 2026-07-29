@@ -52,7 +52,6 @@ const moodData = [
 export default function Dashboard() {
   return (
     <div className="flex flex-col min-h-screen bg-muted/30">
-      {/* Header */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
