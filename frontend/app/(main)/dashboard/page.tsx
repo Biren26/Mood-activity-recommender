@@ -38,6 +38,7 @@ import {
   Plus
 } from 'lucide-react';
 import Image from 'next/image';
+import meditationImg from '@/assets/images/meditation.jpg';
 
 const moodData = [
   { day: 'Mon', value: 3 },
@@ -292,7 +293,7 @@ export default function Dashboard() {
             </div>
             <div className="absolute right-0 top-0 bottom-0 w-1/2 grayscale contrast-125 brightness-110">
               <Image 
-                src="@/assets/images/meditation.jpg"
+                src={meditationImg}
                 alt="Relaxing"
                 fill
                 className="object-cover object-center"
