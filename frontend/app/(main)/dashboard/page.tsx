@@ -39,6 +39,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import meditationImg from '@/assets/images/meditation.jpg';
+import journalImg from "@/assets/images/journal.jpg";
 
 const moodData = [
   { day: 'Mon', value: 3 },
@@ -275,7 +276,7 @@ export default function Dashboard() {
               </div>
               <div className="absolute bottom-0 right-0 w-32 h-32 opacity-90 pointer-events-none grayscale sepia-[0.3]">
                 <Image 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuArzQ4NiXTXwWlZ3qFV3O0ujfjVW5BSttrEn0ItJdSkQkT9L-rRMQY_9T-LLAVhj0rIY7me2bfZkMJWe00XFOikqSxSlMc14SITZPj95kU4P8LImcaMNGqf489H3ARPLxWGTbaxLm-GNBWtkNZnRhQZeqr-4vPlQ8aCixEZ-WhxouVcIbuHl4NGYCr1I0AGSE9UkbQzibZHH9ci0qbm7-YOw5pQ3p59Pc52XRpAe1742FAaJz6GD0P1lw"
+                  src={journalImg}
                   alt="Insight Illustration"
                   fill
                   className="object-contain object-bottom right-0 mix-blend-luminosity"
