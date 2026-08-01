@@ -12,14 +12,14 @@ import { MoodOption, RecommendResponse } from "@/types/activity";
 import { useRecommendations } from "@/contexts/useRecommendations";
 import RecommendationSection from "@/components/mood/RecommendationSelection";
 
-import heroImg from "@/assets/images/hero1.png";
-import yogaImg from "@/assets/images/yoga.png";
-import musicImg from "@/assets/images/music.jpg";
-import journalImg from "@/assets/images/journal.jpg";
-import studyImg from "@/assets/images/study.jpg";
-import exerciseImg from "@/assets/images/exercise.jpg";
-import meditationImg from "@/assets/images/meditation.jpg";
-import footerImg from "@/assets/images/footer.jpg";
+const heroImg = "/hero1.png";
+const yogaImg = "/yoga.png";
+const musicImg = "/music.jpg";
+const journalImg = "/journal.jpg";
+const studyImg = "/study.jpg";
+const exerciseImg = "/exercise.jpg";
+const meditationImg = "/meditation.jpg";
+const footerImg = "/footer.jpg";
 
 // Static "evergreen" activities for the browse rail lower on the page — unrelated to
 // the live mood-based recommendations, kept exactly as in the original design.
