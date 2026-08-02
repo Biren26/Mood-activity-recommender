@@ -38,8 +38,8 @@ import {
   Plus
 } from 'lucide-react';
 import Image from 'next/image';
-import meditationImg from '@/assets/images/meditation.jpg';
-import journalImg from "@/assets/images/journal.jpg";
+import meditationImg from '/meditation.jpg';
+import journalImg from "/journal.jpg";
 
 const moodData = [
   { day: 'Mon', value: 3 },

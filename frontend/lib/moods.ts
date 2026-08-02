@@ -1,17 +1,6 @@
 import { MoodOption } from "@/types/activity";
 import type { StaticImageData } from "next/image"
 
-import yogaImg from "@/assets/images/yoga.png";
-import meditationImg from "@/assets/images/meditation.jpg";
-import musicImg from "@/assets/images/music.jpg";
-import studyImg from "@/assets/images/study.jpg";
-import breathingImg from "@/assets/images/breathing.jpg";
-import natureImg from "@/assets/images/nature.jpg";
-import journalImg from "@/assets/images/journal.jpg";
-import socialImg from "@/assets/images/social.jpg";
-import exerciseImg from "@/assets/images/exercise.jpg";
-import sleepImg from "@/assets/images/sleep.jpg";
-import creativeImg from "@/assets/images/creative.jpg";
 
 export const MOODS: MoodOption[] = [
   { key: "happy", label: "Happy", emoji: "😀", color: "bg-amber-100/50 text-amber-900 border-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-800" },
@@ -31,16 +20,16 @@ export const INTENSITIES = [
   { value: 5, label: "Severe • very intense" },
 ]
  
-export const ACTIVITY_IMAGES: Record<string, StaticImageData> = {
-  yoga: yogaImg,
-  music: musicImg,
-  journaling: journalImg,
-  study: studyImg,
-  exercise: exerciseImg,
-  meditation: meditationImg,
-  breathing: breathingImg,
-  nature: natureImg,
-  social: socialImg,
-  sleep: sleepImg,
-  creative: creativeImg,
+export const ACTIVITY_IMAGES: Record<string, string> = {
+  yoga: "/yoga.png",
+  music: "/music.jpg",
+  journaling: "/journal.jpg",
+  study: "/study.jpg",
+  exercise: "/exercise.jpg",
+  meditation: "/meditation.jpg",
+  breathing: "/breathing.jpg",
+  nature: "/nature.jpg",
+  social: "/social.jpg",
+  sleep: "/sleep.jpg",
+  creative: "/creative.jpg",
 }
