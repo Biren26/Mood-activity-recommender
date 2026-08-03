@@ -4,8 +4,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.user import UserCreate, UserOut, UserLogin
 from app.services.user_service import create_user, get_user_by_email
-from app.core.security import hash_password, verify_password, create_access_token, set_auth_cookies
+from app.core.security import hash_password, verify_password, create_access_token, set_auth_cookies, ACCESS_TOKEN_EXPIRE_MINUTES
 from app.database import get_db
+from app.core.config import get_settings
+
+settings = get_settings()
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -42,9 +45,9 @@ async def login(
         key="access_token",
         value=token,
         httponly=True,
-        secure=False,  # Set to True in production with HTTPS
+        secure=not settings.DEBUG,
         samesite="lax",
-        max_age=30 * 60,  # 30 minutes
+        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         path="/",
     )
 

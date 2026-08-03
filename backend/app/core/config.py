@@ -56,7 +56,7 @@ class Settings(BaseSettings):
 
     SECRET_KEY: str = "6VRDxcKBzwFoV3LpBv2LF3GtUFjh8t_Mlos9I6X2AK4"
     ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     REFRESH_TOKEN_EXPIRE_MINUTES: int = 24 * 60
 
     ALLOW_ORIGINS: list[str] = [
