@@ -12,34 +12,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from 'recharts';
-import {
-  Leaf,
-  Pencil,
-  Flame,
-  CheckCircle2,
-  Circle,
-  PlayCircle,
-  Activity,
-  Music,
-  Heart,
-  Home,
-  BarChart2,
-  BookOpen,
-  User,
-  Plus
-} from 'lucide-react';
+import {LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,} from 'recharts';
+import {Leaf, Pencil, Flame, CheckCircle2, Circle, PlayCircle, Activity, Music, Heart, Home, BarChart2, BookOpen, User, Plus} from 'lucide-react';
 import Image from 'next/image';
-import meditationImg from '/meditation.jpg';
-import journalImg from "/journal.jpg";
 
 const moodData = [
   { day: 'Mon', value: 3 },
@@ -276,7 +251,7 @@ export default function Dashboard() {
               </div>
               <div className="absolute bottom-0 right-0 w-32 h-32 opacity-90 pointer-events-none grayscale sepia-[0.3]">
                 <Image 
-                  src={journalImg}
+                  src="/journal.jpg"
                   alt="Insight Illustration"
                   fill
                   className="object-contain object-bottom right-0 mix-blend-luminosity"
@@ -294,7 +269,7 @@ export default function Dashboard() {
             </div>
             <div className="absolute right-0 top-0 bottom-0 w-1/2 grayscale contrast-125 brightness-110">
               <Image 
-                src={meditationImg}
+                src="/meditation.jpg"
                 alt="Relaxing"
                 fill
                 className="object-cover object-center"
