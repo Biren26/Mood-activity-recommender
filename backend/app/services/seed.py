@@ -1,13 +1,7 @@
-"""
-Populates the `activities` table with one entry per category referenced in
-app/core/rules.py. Without this, /recommend/ has nothing to return and will
-404 on a fresh database.
-
-Run once after the tables are created (main.py creates them on startup):
-    python seed.py
-"""
-from app.database import SessionLocal
+import asyncio
+from app.database import AsyncSessionLocal
 from app.models import Activity
+from sqlalchemy import select
 
 ACTIVITIES = [
     {"name": "Yoga Flow", "category": "yoga", "description": "A gentle flow to release physical tension and quiet the mind.", "duration_minutes": 15, "intensity_level": "medium"},
@@ -25,21 +19,23 @@ ACTIVITIES = [
 ]
 
 
-def seed():
-    db = SessionLocal()
-    try:
-        existing_categories = {a.category for a in db.query(Activity).all()}
-        added = 0
-        for item in ACTIVITIES:
-            if item["category"] in existing_categories:
-                continue
-            db.add(Activity(**item))
-            added += 1
-        db.commit()
-        print(f"Seeded {added} new activities ({len(ACTIVITIES) - added} categories already had one).")
-    finally:
-        db.close()
+async def seed():
+    async with AsyncSessionLocal() as db:
+        try:
+            result = await db.execute(select(Activity))
+            existing_activities = result.scalars().all()
+            existing_categories = {a.category for a in existing_activities}
+            added = 0
+            for item in ACTIVITIES:
+                if item["category"] in existing_categories:
+                    continue
+                db.add(Activity(**item))
+                added += 1
+            await db.commit()
+            print(f"Seeded {added} new activities ({len(ACTIVITIES) - added} categories already had one).")
+        except Exception as e:
+            print("Error seeding database:", e)
 
 
 if __name__ == "__main__":
-    seed()
+    asyncio.run(seed())

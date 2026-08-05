@@ -1,6 +1,7 @@
 # app/api/routes/recommend.py
 import uuid
-from fastapi import APIRouter, Depends, HTTPException
+from typing import Optional
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
@@ -8,6 +9,7 @@ from uuid import UUID
 from app.database import get_db
 from app.rules import get_recommended_categories
 from app.models import Activity, MoodSession, SessionActivity, User
+from app.core.security import decode_token
 from app.schemas.user import (
     RecommendRequest,
     RecommendResponse,
@@ -46,9 +48,25 @@ async def _get_or_create_user(db: AsyncSession, user_id: UUID) -> User:
 @router.post("/", response_model=RecommendResponse)
 async def get_recommendations(
     body: RecommendRequest,
-    user_id: UUID,
+    request: Request,
+    user_id: Optional[UUID] = None,
     db: AsyncSession = Depends(get_db)
 ):
+    if not user_id:
+        token = request.cookies.get("access_token")
+        if token:
+            try:
+                payload = decode_token(token)
+                if payload:
+                    sub = payload.get("sub")
+                    if sub:
+                        user_id = UUID(sub)
+            except Exception:
+                pass
+
+    if not user_id:
+        user_id = UUID("00000000-0000-0000-0000-000000000001")
+
     await _get_or_create_user(db, user_id)
 
     # 1. Get ordered categories from the rule engine

@@ -1,13 +1,6 @@
 "use client";
 
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState,
-    type ReactNode,
-} from "react";
-
+import {createContext, useContext, useEffect, useState, type ReactNode,} from "react";
 import { getCurrentUser } from "@/services/authService";
 import type { UserOut } from "@/types/user";
 

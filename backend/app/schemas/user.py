@@ -33,10 +33,13 @@ class ActivityOut(BaseModel):
     description: Optional[str] = None
     duration_minutes: Optional[int] = None
     intensity_level: Optional[str] = None
+ 
+ 
+class RecommendRequest(BaseModel):
     mood: MoodLiteral
     intensity: int = Field(ge=1, le=5)
- 
- 
+
+
 class RecommendResponse(BaseModel):
     session_id: UUID
     mood: str

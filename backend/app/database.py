@@ -10,8 +10,8 @@ DATABASE_URL = get_database_url(async_mode=True)
 engine_kwargs = {
     "echo": True,
     "pool_pre_ping": True,
-    "pool_size": 10,
-    "max_overflow": 20,
+    "pool_size": 2,
+    "max_overflow": 0,
 }
 if DATABASE_URL.startswith("postgresql"):
     engine_kwargs["connect_args"] = {"ssl": "require"}
