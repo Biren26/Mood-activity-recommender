@@ -24,6 +24,6 @@ export interface RecommendResponse {
   session_id: string
   mood: Mood
   intensity: number
-  top_pick: Activity       // Activity is already in your types
+  top_pick: Activity       
   other_options: Activity[]
 }

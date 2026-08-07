@@ -48,7 +48,7 @@ export default function ProfileSettings() {
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: 20, opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="bg-background text-on-background min-h-screen flex flex-col items-center"
+      className="bg-white dark:bg-zinc-950 text-black dark:text-white min-h-screen flex flex-col items-center"
     >
       <main className="flex-1 p-5 md:p-8 w-full max-w-4xl mt-16 md:mt-24">
         <header className="mb-8">
