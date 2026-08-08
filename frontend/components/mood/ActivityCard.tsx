@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Clock, Star, Users, Wind, Hand, Trees, Moon, Palette } from "lucide-react";
+import { ArrowRight, Clock, Gauge, Star, Users, Wind, Hand, Trees, Moon, Palette } from "lucide-react";
 import { Activity } from "@/types/activity";
 import { ACTIVITY_IMAGES } from "@/lib/moods";
 
@@ -21,13 +21,76 @@ interface Props {
   rank: number;
   sessionId: string;
   onOpen: (sessionId: string, activityId: string) => void;
+  /** "grid" (default): compact vertical card, photo on top.
+   *  "featured": wide horizontal card, text on left / photo on right,
+   *  with a single border wrapping both sides. Use for a standalone top pick. */
+  variant?: "grid" | "featured";
 }
 
-export default function ActivityCard({ activity, rank, sessionId, onOpen }: Props) {
+export default function ActivityCard({ activity, rank, sessionId, onOpen, variant = "grid" }: Props) {
   const isTop = rank === 1;
   const img = ACTIVITY_IMAGES[activity.category];
   const fallback = ACTIVITY_FALLBACK_ICON[activity.category] ?? ACTIVITY_FALLBACK_ICON.rest;
   const FallbackIcon = fallback.icon;
+  const durationLabel = activity.duration_minutes ? `${activity.duration_minutes} min` : "Any";
+
+  const photo = img ? (
+    <Image
+      src={img}
+      alt={activity.name}
+      fill
+      className="object-cover transition-transform duration-500 group-hover:scale-105 dark:opacity-90"
+    />
+  ) : (
+    <div className={`absolute inset-0 flex items-center justify-center ${fallback.bg}`}>
+      <FallbackIcon className={`w-10 h-10 ${fallback.iconColor}`} />
+    </div>
+  );
+
+  if (variant === "featured") {
+    return (
+      <div
+        onClick={() => onOpen(sessionId, activity.id)}
+        className="group cursor-pointer w-full rounded-[28px] border-2 border-[#F26532] shadow-md shadow-[#F26532]/10 bg-white dark:bg-stone-900 overflow-hidden flex flex-col sm:flex-row"
+      >
+        {/* Text content — left */}
+        <div className="flex-1 p-6 sm:p-7 flex flex-col justify-center gap-3 order-2 sm:order-1">
+          <span className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-[#F26532] text-white text-[11px] font-semibold">
+            <Star className="w-3 h-3 fill-white" />
+            Top pick
+          </span>
+          <h3 className="font-bold text-stone-900 dark:text-stone-100 text-xl sm:text-2xl">
+            {activity.name}
+          </h3>
+          <p className="text-stone-500 dark:text-stone-400 text-sm leading-relaxed">
+            {activity.description}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 mt-1">
+            <span className="flex items-center gap-1.5 text-sm text-stone-500 dark:text-stone-400 bg-stone-50 dark:bg-stone-950 px-3 py-1.5 rounded-full border border-stone-100 dark:border-stone-800">
+              <Clock className="w-4 h-4 opacity-70" />
+              {durationLabel}
+            </span>
+            <span className="flex items-center gap-1.5 text-sm text-stone-500 dark:text-stone-400 bg-stone-50 dark:bg-stone-950 px-3 py-1.5 rounded-full border border-stone-100 dark:border-stone-800 capitalize">
+              <Gauge className="w-4 h-4 opacity-70" />
+              {activity.intensity_level} energy
+            </span>
+            <span className="text-sm text-stone-500 dark:text-stone-400 capitalize">
+              {activity.category}
+            </span>
+          </div>
+          <button className="self-start inline-flex items-center gap-2 rounded-full bg-[#F26532] text-white px-6 py-3 text-sm font-medium mt-2 shadow-sm shadow-[#F26532]/20 transition-transform group-hover:scale-[1.02]">
+            Start activity
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Photo — right */}
+        <div className="relative w-full h-48 sm:h-auto sm:w-72 flex-shrink-0 order-1 sm:order-2">
+          {photo}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -42,18 +105,7 @@ export default function ActivityCard({ activity, rank, sessionId, onOpen }: Prop
         }`}
       >
         <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-950">
-          {img ? (
-            <Image
-              src={img}
-              alt={activity.name}
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105 dark:opacity-90"
-            />
-          ) : (
-            <div className={`absolute inset-0 flex items-center justify-center ${fallback.bg}`}>
-              <FallbackIcon className={`w-10 h-10 ${fallback.iconColor}`} />
-            </div>
-          )}
+          {photo}
 
           {isTop && (
             <div className="absolute top-2 left-2 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F26532] text-white text-[11px] font-semibold shadow-sm">
@@ -71,7 +123,7 @@ export default function ActivityCard({ activity, rank, sessionId, onOpen }: Prop
           <div className="flex items-center justify-between mt-auto">
             <div className="flex items-center text-stone-500 dark:text-stone-400 text-sm font-medium bg-stone-50 dark:bg-stone-950 px-2.5 py-1 rounded-full border border-stone-100 dark:border-stone-800">
               <Clock className="w-4 h-4 mr-1.5 opacity-70" />
-              {activity.duration_minutes ? `${activity.duration_minutes} min` : "Any"}
+              {durationLabel}
             </div>
             <button className="w-8 h-8 rounded-full bg-[#F26532] text-white flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm shadow-[#F26532]/20">
               <ArrowRight className="w-4 h-4" />

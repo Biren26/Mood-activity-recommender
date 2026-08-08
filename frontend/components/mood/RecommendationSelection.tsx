@@ -16,7 +16,6 @@ interface Props {
 export default function RecommendationSection({ data, onReset }: Props) {
   const [showRating, setShowRating] = useState(false);
   const mood = MOODS.find((m) => m.key === data.mood);
-  const allActivities = [data.top_pick, ...data.other_options];
 
   async function handleOpen(sessionId: string, activityId: string) {
     await trackActivityOpen(sessionId, activityId);
@@ -26,13 +25,14 @@ export default function RecommendationSection({ data, onReset }: Props) {
   return (
     <Card className="rounded-[32px] border-none shadow-sm overflow-hidden bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm">
       <CardContent className="p-6 sm:p-8">
-        <div className="flex items-center justify-between mb-6">
+        {/* Header */}
+        <div className="flex items-start sm:items-center justify-between gap-4 mb-8 flex-wrap">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-1">
               Recommended for you
             </p>
             <p className="text-lg font-semibold text-stone-900 dark:text-stone-100">
-              Based on your {mood?.label.toLowerCase()} mood · intensity {data.intensity}/5
+              Based on your {mood?.label.toLowerCase() ?? data.mood} mood · intensity {data.intensity}/5
             </p>
           </div>
           <button
@@ -43,19 +43,39 @@ export default function RecommendationSection({ data, onReset }: Props) {
           </button>
         </div>
 
+        {/* Top pick — featured, text left / photo right, single border around both */}
+        <p className="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-3">
+          Top pick for you
+        </p>
+        <div className="mb-10">
+          <ActivityCard
+            activity={data.top_pick}
+            rank={1}
+            sessionId={data.session_id}
+            onOpen={handleOpen}
+            variant="featured"
+          />
+        </div>
+
+        {/* Other options */}
+        <p className="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-4">
+          More activities for your mood
+        </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {allActivities.map((activity, i) => (
+          {data.other_options.map((activity, i) => (
             <ActivityCard
               key={activity.id}
               activity={activity}
-              rank={i + 1}
+              rank={i + 2}
               sessionId={data.session_id}
               onOpen={handleOpen}
             />
           ))}
         </div>
 
-        {showRating && <PostMoodRating sessionId={data.session_id} onDone={() => setShowRating(false)} />}
+        {showRating && (
+          <PostMoodRating sessionId={data.session_id} onDone={() => setShowRating(false)} />
+        )}
       </CardContent>
     </Card>
   );
