@@ -21,9 +21,6 @@ interface Props {
   rank: number;
   sessionId: string;
   onOpen: (sessionId: string, activityId: string) => void;
-  /** "grid" (default): compact vertical card, photo on top.
-   *  "featured": wide horizontal card, text on left / photo on right,
-   *  with a single border wrapping both sides. Use for a standalone top pick. */
   variant?: "grid" | "featured";
 }
 
