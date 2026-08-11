@@ -5,8 +5,7 @@ import { ArrowRight, Clock, Gauge, Star, Users, Wind, Hand, Trees, Moon, Palette
 import { Activity } from "@/types/activity";
 import { ACTIVITY_IMAGES } from "@/lib/moods";
 
-// Icon + color fallback for categories that don't have a dedicated photo yet.
-// Add a matching entry to ACTIVITY_IMAGES in lib/moods.ts if you shoot a photo for one later.
+//ICON for the each activity
 const ACTIVITY_FALLBACK_ICON: Record<string, { icon: typeof Users; bg: string; iconColor: string }> = {
   social: { icon: Users, bg: "bg-lime-100 dark:bg-lime-900/30", iconColor: "text-lime-700 dark:text-lime-300" },
   breathing: { icon: Wind, bg: "bg-teal-100 dark:bg-teal-900/30", iconColor: "text-teal-700 dark:text-teal-300" },
