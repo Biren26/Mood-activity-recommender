@@ -23,6 +23,7 @@ interface Props {
   variant?: "grid" | "featured";
 }
 
+//Acitivity card
 export default function ActivityCard({ activity, rank, sessionId, onOpen, variant = "grid" }: Props) {
   const isTop = rank === 1;
   const img = ACTIVITY_IMAGES[activity.category];
