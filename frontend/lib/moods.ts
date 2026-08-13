@@ -20,6 +20,7 @@ export const INTENSITIES = [
   { value: 5, label: "Severe • very intense" },
 ]
  
+//images for activities
 export const ACTIVITY_IMAGES: Record<string, string> = {
   yoga: "/yoga.png",
   music: "/music.jpg",
