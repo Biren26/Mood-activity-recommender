@@ -12,6 +12,8 @@ export const MOODS: MoodOption[] = [
   { key: "focused", label: "Focused", emoji: "🎯", color: "bg-stone-100/50 text-stone-900 border-stone-200 dark:bg-stone-800/50 dark:text-stone-300 dark:border-stone-700" },
 ]
  
+
+//intensity value
 export const INTENSITIES = [
   { value: 1, label: "Mild • barely noticeable" },
   { value: 2, label: "Slight • a little bit" },
