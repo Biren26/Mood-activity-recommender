@@ -1,7 +1,7 @@
 import { MoodOption } from "@/types/activity";
 import type { StaticImageData } from "next/image"
 
-
+//category for the moods
 export const MOODS: MoodOption[] = [
   { key: "happy", label: "Happy", emoji: "😀", color: "bg-amber-100/50 text-amber-900 border-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-800" },
   { key: "calm", label: "Calm", emoji: "😌", color: "bg-emerald-100/50 text-emerald-900 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-200 dark:border-emerald-800" },
