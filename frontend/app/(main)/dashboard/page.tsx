@@ -9,6 +9,7 @@ import {LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContain
 import {Leaf, Pencil, Flame, CheckCircle2, Circle, PlayCircle, Activity, Music, Heart, Home, BarChart2, BookOpen, User, Plus} from 'lucide-react';
 import Image from 'next/image';
 
+//weekly activity
 const moodData = [
   { day: 'Mon', value: 3 },
   { day: 'Tue', value: 2 },
