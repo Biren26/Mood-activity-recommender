@@ -20,6 +20,7 @@ const moodData = [
   { day: 'Sun', value: 4 },
 ];
 
+//dashboard function 
 export default function Dashboard() {
   return (
     <div className="flex flex-col min-h-screen bg-muted/30">
