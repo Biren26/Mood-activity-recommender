@@ -11,7 +11,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-
+//profile setting
 export default function ProfileSettings() {
   const router = useRouter();
   const { user } = useAuth();
