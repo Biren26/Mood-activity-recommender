@@ -14,11 +14,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 
+//login schema type
 type LoginFormValues = {
     email: string;
     password: string;
 };
 
+
+//login function
 export default function Sign_Up() {
     const router = useRouter();
     const { setUser } = useAuth();
