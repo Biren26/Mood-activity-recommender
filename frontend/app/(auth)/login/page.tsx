@@ -9,8 +9,8 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { getCurrentUser, loginUser } from "@/services/authService";
-import { useState } from "react";
+import { getCurrentUser, loginUser, loginWithGoogle } from "@/services/authService";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -27,6 +27,46 @@ export default function Sign_Up() {
     const { setUser } = useAuth();
     const [serverError, setServerError] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
+    const googleButtonRef = useRef<HTMLDivElement>(null);
+
+    const handleGoogleResponse = async (response: any) => {
+        setServerError(null);
+        setIsLoading(true);
+
+        try {
+            await loginWithGoogle(response.credential);
+            const currentUser = await getCurrentUser();
+            setUser(currentUser);
+            router.push("/");
+        } catch (error: unknown) {
+            const detail = (error as { response?: { data?: { detail?: string } } }).response?.data?.detail;
+            setServerError(detail || "Google login failed. Try again.");
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            if (typeof window !== "undefined" && (window as any).google?.accounts?.id) {
+                clearInterval(interval);
+                const google = (window as any).google;
+                google.accounts.id.initialize({
+                    client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
+                    callback: handleGoogleResponse,
+                });
+                if (googleButtonRef.current) {
+                    google.accounts.id.renderButton(googleButtonRef.current, {
+                        theme: "outline",
+                        size: "large",
+                        width: 380,
+                    });
+                }
+            }
+        }, 100);
+
+        return () => clearInterval(interval);
+    }, []);
 
     const form = useForm<LoginFormValues>({
         resolver: zodResolver(LoginSchema),
@@ -125,6 +165,16 @@ export default function Sign_Up() {
                         <Button type="submit" disabled={isLoading}>
                             {isLoading ? "Logging in..." : "Login"}
                         </Button>
+
+                        <div className="relative flex py-2 items-center">
+                            <div className="flex-grow border-t border-muted"></div>
+                            <span className="flex-shrink mx-4 text-muted-foreground text-xs uppercase">Or continue with</span>
+                            <div className="flex-grow border-t border-muted"></div>
+                        </div>
+
+                        <div className="w-full flex justify-center min-h-[44px]">
+                            <div ref={googleButtonRef} />
+                        </div>
 
                         <p className="text-center text-sm text-muted-foreground">
                             Don't have an account?{" "}

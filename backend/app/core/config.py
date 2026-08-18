@@ -59,6 +59,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     REFRESH_TOKEN_EXPIRE_MINUTES: int = 24 * 60
 
+    GOOGLE_CLIENT_ID: str = ""
+
     ALLOW_ORIGINS: list[str] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
