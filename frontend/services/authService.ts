@@ -1,6 +1,7 @@
 import { api } from "@/lib/axios";
 import type { UserCreate, UserOut, UserLogin } from "@/types/user";
 
+// API calls for authentication
 export const registerUser = async (data: UserCreate): Promise<UserOut> => {
   const response = await api.post<UserOut>("/auth/register", data);
   return response.data;

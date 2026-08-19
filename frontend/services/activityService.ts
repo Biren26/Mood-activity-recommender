@@ -1,6 +1,6 @@
 import { api } from "@/lib/axios"
 
-
+// API calls for recommendation
 export async function fetchRecommendations(mood: string, intensity: number) {
   const { data } = await api.post("/recommend/", { mood, intensity })
   return data
