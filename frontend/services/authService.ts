@@ -12,6 +12,7 @@ export const loginUser = async (data: UserLogin) => {
   return response.data;
 };
 
+//API for google OAuthorization 
 export const loginWithGoogle = async (credential: string) => {
   const response = await api.post("/auth/google", { credential });
   return response.data;
