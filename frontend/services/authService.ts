@@ -18,11 +18,13 @@ export const loginWithGoogle = async (credential: string) => {
   return response.data;
 };
 
+//for response
 export const getCurrentUser = async (): Promise<UserOut> => {
   const response = await api.get<UserOut>("/users/me");
   return response.data;
 };
 
+//for login out
 export const logoutUser = async (): Promise<void> => {
   await api.post("/auth/logout");
 };
