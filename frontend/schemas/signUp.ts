@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+//schema for the sing up 
 export const SignUpSchema = z
   .object({
     name: z
