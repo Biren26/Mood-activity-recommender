@@ -6,6 +6,8 @@ export async function fetchRecommendations(mood: string, intensity: number) {
   return data
 }
 
+
+//API calls for session and activity tracking 
 export async function trackActivityOpen(sessionId: string, activityId: string) {
   await api.patch(`/recommend/session/${sessionId}/activity/${activityId}`, { was_opened: true })
 }
