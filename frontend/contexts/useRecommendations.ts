@@ -2,6 +2,7 @@ import { useState } from "react"
 import { fetchRecommendations } from "@/services/activityService"
 import { RecommendResponse, Mood } from "@/types/activity"
 
+//hooks for recommendation
 export function useRecommendations() {
   const [data, setData] = useState<RecommendResponse | null>(null)
   const [loading, setLoading] = useState(false)
