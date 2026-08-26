@@ -8,6 +8,8 @@ export function useRecommendations() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+
+  //hooks for mood 
   async function recommend(mood: Mood, intensity: number) {
     setLoading(true)
     setError(null)
