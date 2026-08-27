@@ -22,7 +22,8 @@ export function useRecommendations() {
       setLoading(false)
     }
   }
-
+   
+  //it rest the data and error 
   function reset() {
     setData(null)
     setError(null)
