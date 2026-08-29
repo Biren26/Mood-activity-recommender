@@ -11,6 +11,8 @@ type AuthContextType = {
     loading: boolean;
 };
 
+
+//create content 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
