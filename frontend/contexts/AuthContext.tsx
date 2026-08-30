@@ -47,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 }
 
+//use authentication
 export function useAuth() {
     const context = useContext(AuthContext);
 
