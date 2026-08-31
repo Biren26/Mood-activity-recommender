@@ -1,5 +1,6 @@
 import axios from "axios";
 
+//api instance for making requests
 export const api = axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_URL,
     
