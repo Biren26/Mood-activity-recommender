@@ -55,4 +55,27 @@ class SessionActivityUpdate(BaseModel):
  
 class PostMoodUpdate(BaseModel):
     post_mood_rating: int = Field(ge=1, le=5)
+
+
+class YouTubeVideoInfo(BaseModel):
+    video_id: str
+    title: str
+    description: str
+    thumbnail_url: str
+    channel_title: str
+    embed_url: str
+
+
+class ActivityVideoRequest(BaseModel):
+    activity_id: Optional[str] = None
+    activity_name: str
+    category: str
+    mood: Optional[str] = None
+    duration_minutes: Optional[int] = None
+
+
+class ActivityVideoResponse(BaseModel):
+    query_used: str
+    primary_video: Optional[YouTubeVideoInfo] = None
+    videos: list[YouTubeVideoInfo] = []
  

@@ -60,6 +60,7 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_MINUTES: int = 24 * 60
 
     GOOGLE_CLIENT_ID: str = ""
+    YOUTUBE_API_KEY: str = ""
 
     ALLOW_ORIGINS: list[str] = [
         "http://localhost:3000",

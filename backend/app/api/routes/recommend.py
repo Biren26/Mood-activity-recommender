@@ -15,7 +15,10 @@ from app.schemas.user import (
     RecommendResponse,
     SessionActivityUpdate,
     PostMoodUpdate,
+    ActivityVideoRequest,
+    ActivityVideoResponse,
 )
+from app.services.youtube_service import build_activity_search_query, search_youtube_videos
 
 router = APIRouter(prefix="/recommend", tags=["recommendations"])
 
@@ -170,3 +173,28 @@ async def update_post_mood(
     session.post_mood_rating = body.post_mood_rating
     await db.commit()
     return {"status": "saved", "post_mood_rating": body.post_mood_rating}
+
+@router.post("/video", response_model=ActivityVideoResponse)
+async def get_activity_video(
+    body: ActivityVideoRequest,
+):
+    """
+    Constructs a YouTube search query from the selected activity and
+    calls YouTube Data API v3 to return embeddable videos.
+    """
+    query = build_activity_search_query(
+        activity_name=body.activity_name,
+        category=body.category,
+        mood=body.mood,
+        duration_minutes=body.duration_minutes,
+    )
+    
+    videos = await search_youtube_videos(query=query, max_results=4)
+    
+    primary_video = videos[0] if videos else None
+    
+    return ActivityVideoResponse(
+        query_used=query,
+        primary_video=primary_video,
+        videos=videos,
+    )

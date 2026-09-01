@@ -19,3 +19,16 @@ export async function trackActivityComplete(sessionId: string, activityId: strin
 export async function savePostMood(sessionId: string, rating: number) {
   await api.patch(`/recommend/session/${sessionId}/post-mood`, { post_mood_rating: rating })
 }
+
+// API call for fetching YouTube videos for an activity
+export async function fetchActivityVideos(params: {
+  activity_id?: string
+  activity_name: string
+  category: string
+  mood?: string
+  duration_minutes?: number
+}) {
+  const { data } = await api.post("/recommend/video", params)
+  return data
+}
+

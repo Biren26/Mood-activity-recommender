@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { RecommendResponse } from "@/types/activity";
+import { Activity, RecommendResponse } from "@/types/activity";
 import { MOODS } from "@/lib/moods";
 import ActivityCard from "./ActivityCard";
 import PostMoodRating from "./PostMoodRating";
-import { trackActivityOpen } from "@/services/activityService";
+import ActivityVideoModal from "./ActivityVideoModal";
+import { trackActivityOpen, trackActivityComplete } from "@/services/activityService";
 
 interface Props {
   data: RecommendResponse;
@@ -15,10 +16,34 @@ interface Props {
 
 export default function RecommendationSection({ data, onReset }: Props) {
   const [showRating, setShowRating] = useState(false);
+  const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const mood = MOODS.find((m) => m.key === data.mood);
 
   async function handleOpen(sessionId: string, activityId: string) {
-    await trackActivityOpen(sessionId, activityId);
+    // Find the clicked activity from top_pick or other_options
+    const target =
+      data.top_pick.id === activityId
+        ? data.top_pick
+        : data.other_options.find((act) => act.id === activityId) ?? data.top_pick;
+
+    setSelectedActivity(target);
+    setIsVideoModalOpen(true);
+
+    try {
+      await trackActivityOpen(sessionId, activityId);
+    } catch {
+      // Non-critical tracking error
+    }
+  }
+
+  async function handleCompleteActivity(sessionId: string, activityId: string) {
+    try {
+      await trackActivityComplete(sessionId, activityId);
+    } catch {
+      // Non-critical tracking error
+    }
+    setIsVideoModalOpen(false);
     setShowRating(true);
   }
 
@@ -75,6 +100,17 @@ export default function RecommendationSection({ data, onReset }: Props) {
 
         {showRating && (
           <PostMoodRating sessionId={data.session_id} onDone={() => setShowRating(false)} />
+        )}
+
+        {selectedActivity && (
+          <ActivityVideoModal
+            isOpen={isVideoModalOpen}
+            onClose={() => setIsVideoModalOpen(false)}
+            activity={selectedActivity}
+            mood={data.mood}
+            sessionId={data.session_id}
+            onComplete={handleCompleteActivity}
+          />
         )}
       </CardContent>
     </Card>

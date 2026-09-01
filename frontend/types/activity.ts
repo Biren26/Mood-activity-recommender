@@ -27,3 +27,18 @@ export interface RecommendResponse {
   top_pick: Activity       
   other_options: Activity[]
 }
+
+export interface YouTubeVideo {
+  video_id: string
+  title: string
+  description: string
+  thumbnail_url: string
+  channel_title: string
+  embed_url: string
+}
+
+export interface ActivityVideoResponse {
+  query_used: string
+  primary_video: YouTubeVideo | null
+  videos: YouTubeVideo[]
+}
