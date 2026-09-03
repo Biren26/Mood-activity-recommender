@@ -1,317 +1,403 @@
-"use client"
+"use client";
 
-import React from 'react';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter,} from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Progress } from '@/components/ui/progress';
-import {LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,} from 'recharts';
-import {Leaf, Pencil, Flame, CheckCircle2, Circle, PlayCircle, Activity, Music, Heart, Home, BarChart2, BookOpen, User, Plus} from 'lucide-react';
-import Image from 'next/image';
+import React, { useState, useMemo } from "react";
+import Image from "next/image";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Leaf,
+  Pencil,
+  Heart,
+  Activity as ActivityIcon,
+  Music,
+  Sparkles,
+  PlusCircle,
+  Lightbulb,
+  TrendingUp,
+} from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { useDashboardState } from "@/hooks/useDashboardState";
+import { MOODS } from "@/lib/moods";
+import { Activity } from "@/types/activity";
 
-//weekly activity
-const moodData = [
-  { day: 'Mon', value: 3 },
-  { day: 'Tue', value: 2 },
-  { day: 'Wed', value: 4 },
-  { day: 'Thu', value: 5 },
-  { day: 'Fri', value: 4 },
-  { day: 'Sat', value: 3 },
-  { day: 'Sun', value: 4 },
-];
+// Interactive Dashboard Components
+import MoodLogModal from "@/components/dashboard/MoodLogModal";
+import InteractiveMoodHistory from "@/components/dashboard/InteractiveMoodHistory";
+import InteractiveActivitiesList from "@/components/dashboard/InteractiveActivitiesList";
+import InteractiveStreakCard from "@/components/dashboard/InteractiveStreakCard";
+import InteractiveRecommendations from "@/components/dashboard/InteractiveRecommendations";
+import ActivityVideoModal from "@/components/mood/ActivityVideoModal";
 
-//dashboard function 
 export default function Dashboard() {
+  const { user } = useAuth();
+  const {
+    currentMood,
+    currentIntensity,
+    currentNote,
+    moodHistory,
+    activities,
+    streakDays,
+    stats,
+    logMood,
+    toggleActivity,
+    addActivity,
+    deleteActivity,
+  } = useDashboardState();
+
+  // Modals state
+  const [isMoodModalOpen, setIsMoodModalOpen] = useState(false);
+  const [selectedVideoActivity, setSelectedVideoActivity] = useState<Activity | null>(null);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+
+  // Timeframe for Progress card
+  const [progressTimeframe, setProgressTimeframe] = useState<"week" | "month">("month");
+
+  // Dynamic Greeting based on time of day
+  const greeting = useMemo(() => {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 17) return "Good afternoon";
+    return "Good evening";
+  }, []);
+
+  const userName = useMemo(() => {
+    if (user?.name) {
+      return user.name.split(" ")[0];
+    }
+    return "Biren";
+  }, [user]);
+
+  const activeMoodObj = useMemo(() => {
+    return MOODS.find((m) => m.key === currentMood) ?? MOODS[1];
+  }, [currentMood]);
+
+  // Launch Video Modal
+  const handleLaunchVideo = (activity: Activity) => {
+    setSelectedVideoActivity(activity);
+    setIsVideoModalOpen(true);
+  };
+
+  // On Complete Activity from Video Modal
+  const handleCompleteVideoActivity = (_sessionId: string, activityId: string) => {
+    // Find matching in activities and mark completed if exists
+    const match = activities.find((a) => a.id === activityId || a.title === selectedVideoActivity?.name);
+    if (match && !match.completed) {
+      toggleActivity(match.id);
+    }
+  };
+
   return (
-    <div className="flex flex-col min-h-screen bg-muted/30">
-      <main className="flex-1 container mx-auto px-4 py-8 space-y-8 max-w-7xl">
-        {/* Greeting Section */}
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-bold tracking-tight">Good afternoon, Biren</h1>
-            <Leaf className="h-6 w-6 text-primary" />
+    <div className="flex flex-col min-h-screen bg-stone-50/50 dark:bg-stone-950/50">
+      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 max-w-7xl">
+        {/* Header Greeting & Action */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2.5">
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100 font-display">
+                {greeting}, {userName}
+              </h1>
+              <Leaf className="h-7 w-7 text-primary animate-pulse" />
+            </div>
+            <p className="text-stone-500 dark:text-stone-400 text-base sm:text-lg font-medium">
+              Track your state of mind, build daily streaks, and restore balance.
+            </p>
           </div>
-          <p className="text-muted-foreground text-lg">How are you feeling today?</p>
+
+          <Button
+            onClick={() => setIsMoodModalOpen(true)}
+            className="self-start sm:self-auto rounded-full bg-[#F26532] hover:bg-[#e05322] text-white px-6 h-12 font-semibold shadow-md shadow-[#F26532]/20 transition-all hover:scale-105 active:scale-95 gap-2 cursor-pointer"
+          >
+            <PlusCircle className="w-5 h-5" />
+            Log Mood Now
+          </Button>
         </div>
 
-        {/* Top Grid */}
+        {/* Top Grid Widgets */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Today's Mood */}
-          <Card className="flex flex-col h-full">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xl">Today&apos;s Mood</CardTitle>
-              <Button variant="ghost" size="sm" className="h-8 gap-1">
-                <Pencil className="h-4 w-4" />
+          {/* 1. Today's Mood Card */}
+          <Card className="flex flex-col h-full shadow-sm rounded-3xl border border-stone-200/70 dark:border-stone-800 bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm justify-between">
+            <CardHeader className="flex flex-row items-center justify-between pb-2 p-6">
+              <CardTitle className="text-xl font-bold text-stone-900 dark:text-stone-100">
+                Today&apos;s Mood
+              </CardTitle>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsMoodModalOpen(true)}
+                className="h-8 gap-1 rounded-full text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer"
+              >
+                <Pencil className="h-3.5 w-3.5 text-[#F26532]" />
                 Edit
               </Button>
             </CardHeader>
-            <CardContent className="flex flex-col items-center justify-center flex-1 py-6 gap-4">
-              <div className="text-7xl">😌</div>
+
+            <CardContent className="flex flex-col items-center justify-center flex-1 py-4 gap-3 p-6 pt-0">
+              <button
+                onClick={() => setIsMoodModalOpen(true)}
+                className="group relative text-7xl transition-transform hover:scale-110 cursor-pointer"
+                title="Click to change mood"
+              >
+                {activeMoodObj.emoji}
+                <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#F26532] text-white text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Pencil className="w-3 h-3" />
+                </div>
+              </button>
+
               <div className="text-center">
-                <h3 className="text-2xl font-bold text-primary">Calm</h3>
-                <p className="text-sm text-muted-foreground mt-1">Intensity: 3 / 5</p>
+                <h3 className="text-2xl font-bold text-stone-900 dark:text-stone-100 capitalize">
+                  {activeMoodObj.label}
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                  Intensity: <span className="font-bold text-[#F26532]">{currentIntensity}</span> / 5
+                </p>
               </div>
-              <div className="flex gap-1.5 w-full max-w-[200px] justify-center mt-2">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-1.5 flex-1 rounded-full bg-primary" />
-                ))}
-                {[4, 5].map((i) => (
-                  <div key={i} className="h-1.5 flex-1 rounded-full bg-muted" />
-                ))}
-              </div>
-            </CardContent>
-          </Card>
 
-          {/* Your Streak */}
-          <Card className="flex flex-col h-full">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xl">Your Streak</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col items-center justify-center flex-1 py-6">
-              <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4">
-                <Flame className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-3xl font-bold">7 days</h3>
-              <p className="text-sm text-muted-foreground mt-1 mb-6 font-medium uppercase tracking-wider">Keep going!</p>
-              
-              <div className="flex justify-between w-full max-w-[280px]">
-                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
-                  <div key={i} className="flex flex-col items-center gap-2">
-                    <span className="text-[10px] font-bold text-muted-foreground">{day}</span>
-                    {i < 5 ? (
-                      <CheckCircle2 className="h-5 w-5 text-primary fill-primary/10" />
-                    ) : i === 5 ? (
-                      <Circle className="h-5 w-5 text-muted-foreground" />
-                    ) : (
-                      <Circle className="h-5 w-5 text-primary" />
-                    )}
-                  </div>
+              {/* 5-bar Intensity Meter */}
+              <div className="flex gap-1.5 w-full max-w-[200px] justify-center mt-1">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <button
+                    key={i}
+                    onClick={() => logMood(currentMood, i, currentNote)}
+                    title={`Set intensity to ${i}`}
+                    className={`h-2 flex-1 rounded-full transition-all cursor-pointer ${
+                      i <= currentIntensity
+                        ? "bg-[#F26532] hover:opacity-80"
+                        : "bg-stone-200 dark:bg-stone-800 hover:bg-stone-300"
+                    }`}
+                  />
                 ))}
               </div>
+
+              {currentNote && (
+                <p className="text-[11px] text-stone-500 dark:text-stone-400 italic text-center line-clamp-1 mt-1">
+                  &ldquo;{currentNote}&rdquo;
+                </p>
+              )}
             </CardContent>
           </Card>
 
-          {/* Recommended for You */}
-          <Card className="flex flex-col h-full lg:row-span-2">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xl">Recommended for You</CardTitle>
-              <Button variant="link" className="text-xs uppercase font-bold text-primary p-0">View all</Button>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-4">
-              {[
-                {
-                  title: '10 Min Yoga Flow',
-                  desc: 'Release tension & relax',
-                  time: '15 min',
-                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDWaJKQvUC4Fxb12MX5fdceapnMfU_3egug4WtuJMqGukif2rVz75vJGD7QM1sm4jIHa4pKGTN_ZHZYC3etiRVpz9jGYo2jye8_PLKl9v1hzKQhqhbYc-ZYb_IQUzHQsmzCSOIaCJq9UJhoTQ6oQMcebLvwXFhN2-elohN5faTvriV1UiMf1etkYYAt3LAtmWu4T9I8NkTUS-GR_LEMBO6E8hSOJvZ02Tphou698Ugf6h_-q1pHn5Q6eQ'
-                },
-                {
-                  title: 'Calm Music Playlist',
-                  desc: 'Soothing sounds for you',
-                  time: 'Any',
-                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD1Pn4UIuBLnAqDbxlP1mpkRtkNxQ0aJ-wcCkYU8R1Yq7Q0dFXXBTDYWJ9rzingg02-kV3Z-Fr1atnEmL9KyZJsXH-gRq0epeYnzp5RGsbH8aFvoNo2LibfZnl-w3dmPKBLvTvsuAWt28R97wKkz-LrDm5M_QSZX3c8dJD89Ns8VCMe6n0oq3FL4VB0P9sSsnJcKejZHEjkvMgKCvX1sBJpac2JKgpcWKu4MXMgK-Z6_r-5RR1yQ51PtA'
-                },
-                {
-                  title: 'Guided Meditation',
-                  desc: 'Let go of stress',
-                  time: '10 min',
-                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBh265tFnzXeGsMFPzPzJhyjaA6C0i-Bdlc4kYEEsrxOImpNTSQSe9TPjL97Xv2pOpBgTlyI0zYYrzc6zNF73F9ntOuiiLI4xaxuVL7Rrpt0TbJWCDOShyVU1GOd-dBgJI1BiwaeC65xDr07DWf2XQeQhyu8HPjZXMu3JetQDinYiKu_H1IIbrTc_ms06U6mZrgSQ_MK2vcwuQTxbTpFAQtHhy9ty0bBBVP01BWowXGlW3Lp7sF-ZSRlw'
-                }
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-4 p-2 -mx-2 hover:bg-muted/50 rounded-xl transition-colors cursor-pointer group">
-                  <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                    <Image src={item.img} alt={item.title} fill className="object-cover" referrerPolicy="no-referrer" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold truncate">{item.title}</h4>
-                    <p className="text-sm text-muted-foreground truncate">{item.desc}</p>
-                  </div>
-                  <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                    <span className="text-xs font-medium text-muted-foreground uppercase">{item.time}</span>
-                    <PlayCircle className="h-6 w-6 text-primary group-hover:scale-110 transition-transform" />
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+          {/* 2. Interactive Streak Card */}
+          <InteractiveStreakCard streakDays={streakDays} history={moodHistory} />
 
-          {/* Mood History */}
-          <Card className="md:col-span-2 lg:col-span-2">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xl flex items-baseline gap-2">
-                Mood History
-                <span className="text-sm font-normal text-muted-foreground">(This Week)</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[200px] w-full mt-4">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={moodData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e4e4e7" />
-                    <XAxis 
-                      dataKey="day" 
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fontSize: 12, fill: '#71717a' }}
-                      dy={10}
-                    />
-                    <YAxis 
-                      axisLine={false}
-                      tickLine={false}
-                      tick={false}
-                      domain={[0, 6]}
-                    />
-                    <Tooltip 
-                      contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                      labelStyle={{ fontWeight: 'bold', color: '#09090b', marginBottom: '4px' }}
-                    />
-                    <Line 
-                      type="monotone" 
-                      dataKey="value" 
-                      stroke="#18181b" 
-                      strokeWidth={3}
-                      dot={{ r: 4, fill: '#ffffff', stroke: '#18181b', strokeWidth: 2 }}
-                      activeDot={{ r: 6, fill: '#18181b' }}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </CardContent>
-          </Card>
+          {/* 3. Interactive Recommendations Card */}
+          <InteractiveRecommendations
+            currentMood={currentMood}
+            onLaunchVideo={handleLaunchVideo}
+          />
 
-          {/* Today's Activities */}
-          <Card className="md:col-span-1">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xl">Today&apos;s Activities</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-4">
-              <div className="flex items-center justify-between p-3 bg-secondary/50 rounded-xl">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Heart className="h-5 w-5 text-primary" />
+          {/* 4. Interactive Mood History Chart */}
+          <InteractiveMoodHistory
+            history={moodHistory}
+            onOpenLogModal={() => setIsMoodModalOpen(true)}
+          />
+
+          {/* 5. Interactive Today's Activities Checklist */}
+          <InteractiveActivitiesList
+            activities={activities}
+            onToggle={toggleActivity}
+            onAdd={addActivity}
+            onDelete={deleteActivity}
+            onLaunchVideo={handleLaunchVideo}
+          />
+
+          {/* 6. Dynamic Smart Weekly Insight */}
+          <Card className="bg-gradient-to-br from-[#F26532] to-[#de4f1b] text-white overflow-hidden relative md:col-span-1 lg:col-span-1 shadow-lg rounded-3xl border-none">
+            <CardContent className="p-6 flex flex-col justify-between h-full relative z-10">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                      <Lightbulb className="h-4 w-4 text-white" />
+                    </div>
+                    <h3 className="font-bold text-lg">Weekly Insight</h3>
                   </div>
-                  <div>
-                    <p className="font-semibold text-sm">Morning Meditation</p>
-                    <p className="text-xs text-muted-foreground uppercase font-medium">10 min</p>
-                  </div>
+                  <span className="text-[10px] uppercase font-bold bg-white/20 px-2 py-0.5 rounded-full">
+                    AI Summary
+                  </span>
                 </div>
-                <CheckCircle2 className="h-6 w-6 text-primary fill-primary/10" />
+
+                <div className="max-w-[75%] space-y-2">
+                  <p className="text-base font-bold leading-snug">
+                    You felt most calm & focused during morning sessions.
+                  </p>
+                  <p className="text-xs text-white/80 leading-relaxed">
+                    Completing meditation before 10 AM boosted your day-long calm rating by +35%. Keep it up!
+                  </p>
+                </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-secondary/50 rounded-xl">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Music className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm">Calm Music</p>
-                    <p className="text-xs text-muted-foreground uppercase font-medium">20 min</p>
-                  </div>
-                </div>
-                <CheckCircle2 className="h-6 w-6 text-primary fill-primary/10" />
+              <div className="pt-6">
+                <button
+                  onClick={() => setIsMoodModalOpen(true)}
+                  className="px-4 py-2 rounded-full bg-white text-[#F26532] text-xs font-bold shadow-sm hover:bg-stone-50 transition-transform active:scale-95"
+                >
+                  Log Daily Reflection
+                </button>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-secondary/30 opacity-60 rounded-xl">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center">
-                    <Activity className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm">Yoga Flow</p>
-                    <p className="text-xs text-muted-foreground uppercase font-medium">15 min</p>
-                  </div>
-                </div>
-                <Circle className="h-6 w-6 text-muted-foreground" />
-              </div>
-              
-              <div className="pt-4">
-                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-bold text-primary uppercase tracking-wider">2 / 4 completed</span>
-                </div>
-                <Progress value={50} className="h-2" />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Weekly Insight */}
-          <Card className="bg-primary text-primary-foreground overflow-hidden relative md:col-span-1 lg:col-span-1">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <Heart className="h-5 w-5" />
-                <h3 className="font-semibold text-lg">Weekly Insight</h3>
-              </div>
-              <div className="relative z-10 max-w-[70%]">
-                <p className="text-base font-medium mb-2 leading-tight">You felt most calm on Thursday.</p>
-                <p className="text-sm opacity-80">Great job taking care of yourself!</p>
-              </div>
-              <div className="absolute bottom-0 right-0 w-32 h-32 opacity-90 pointer-events-none grayscale sepia-[0.3]">
-                <Image 
+              {/* Decorative Background Artwork */}
+              <div className="absolute -bottom-4 -right-4 w-36 h-36 opacity-30 pointer-events-none">
+                <Image
                   src="/journal.jpg"
                   alt="Insight Illustration"
                   fill
-                  className="object-contain object-bottom right-0 mix-blend-luminosity"
-                  referrerPolicy="no-referrer"
+                  className="object-contain mix-blend-overlay rounded-full"
                 />
               </div>
             </CardContent>
           </Card>
 
-           {/* Nurturing Illustration */}
-           <Card className="md:col-span-2 overflow-hidden relative min-h-[220px] flex items-center bg-secondary/30">
-            <div className="p-8 relative z-10 w-1/2">
-              <h3 className="text-2xl md:text-3xl font-bold leading-tight mb-3">You deserve to feel good.</h3>
-              <p className="text-muted-foreground text-lg">Take a moment for yourself today. 🤍</p>
+          {/* 7. Nurturing Motivation Banner */}
+          <Card className="md:col-span-2 overflow-hidden relative min-h-[220px] flex items-center bg-stone-100/80 dark:bg-stone-900/80 rounded-3xl border border-stone-200/70 dark:border-stone-800 shadow-sm">
+            <div className="p-8 relative z-10 w-full sm:w-1/2 space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#F26532]">
+                Daily Mindfulness
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight text-stone-900 dark:text-stone-100 font-display">
+                You deserve to feel good.
+              </h3>
+              <p className="text-stone-500 dark:text-stone-400 text-sm sm:text-base">
+                Take a gentle pause for yourself today. Even 5 minutes of mindful breath shifts your baseline state. 🤍
+              </p>
+              <div className="pt-2">
+                <Button
+                  onClick={() => {
+                    handleLaunchVideo({
+                      id: "quick-breath",
+                      name: "5 Min Mindful Pause",
+                      category: "breathing",
+                      description: "Reset your nervous system with slow diaphragmatic breaths",
+                      duration_minutes: 5,
+                      intensity_level: "low",
+                    });
+                  }}
+                  variant="outline"
+                  className="rounded-full text-xs font-bold border-stone-300 dark:border-stone-700 hover:bg-white dark:hover:bg-stone-800 cursor-pointer"
+                >
+                  Start 5-Min Pause
+                </Button>
+              </div>
             </div>
-            <div className="absolute right-0 top-0 bottom-0 w-1/2 grayscale contrast-125 brightness-110">
-              <Image 
+
+            <div className="hidden sm:block absolute right-0 top-0 bottom-0 w-1/2 grayscale contrast-125 brightness-105 opacity-90">
+              <Image
                 src="/meditation.jpg"
-                alt="Relaxing"
+                alt="Mindful relaxation"
                 fill
                 className="object-cover object-center"
-                referrerPolicy="no-referrer"
               />
             </div>
           </Card>
 
-          {/* Your Progress */}
-          <Card className="md:col-span-1">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xl">Your Progress</CardTitle>
-              <span className="text-xs font-bold text-primary uppercase">This Month</span>
+          {/* 8. Interactive Progress Stats */}
+          <Card className="md:col-span-1 shadow-sm rounded-3xl border border-stone-200/70 dark:border-stone-800 bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm flex flex-col justify-between">
+            <CardHeader className="flex flex-row items-center justify-between pb-2 p-6">
+              <CardTitle className="text-xl font-bold text-stone-900 dark:text-stone-100">
+                Your Progress
+              </CardTitle>
+              <div className="flex items-center gap-1 p-0.5 rounded-xl bg-stone-100 dark:bg-stone-800">
+                <button
+                  onClick={() => setProgressTimeframe("week")}
+                  className={`px-2 py-0.5 text-[10px] font-bold rounded-lg transition-all ${
+                    progressTimeframe === "week"
+                      ? "bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-xs"
+                      : "text-stone-500"
+                  }`}
+                >
+                  Week
+                </button>
+                <button
+                  onClick={() => setProgressTimeframe("month")}
+                  className={`px-2 py-0.5 text-[10px] font-bold rounded-lg transition-all ${
+                    progressTimeframe === "month"
+                      ? "bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-xs"
+                      : "text-stone-500"
+                  }`}
+                >
+                  Month
+                </button>
+              </div>
             </CardHeader>
-            <CardContent className="pt-4 grid grid-cols-2 gap-4">
-              <div className="bg-secondary/50 p-4 rounded-xl flex flex-col items-center justify-center text-center">
-                <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center mb-2 shadow-sm">
-                  <Leaf className="h-5 w-5 text-primary" />
+
+            <CardContent className="p-6 pt-2 grid grid-cols-2 gap-3.5">
+              <div className="bg-stone-50 dark:bg-stone-950/50 p-3.5 rounded-2xl flex flex-col items-center justify-center text-center border border-stone-200/50 dark:border-stone-800/50 hover:border-stone-300 transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white dark:bg-stone-900 flex items-center justify-center mb-1.5 shadow-xs">
+                  <Leaf className="h-4.5 w-4.5 text-emerald-600" />
                 </div>
-                <p className="text-2xl font-bold">57</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-1">Total Sessions</p>
+                <p className="text-2xl font-extrabold text-stone-900 dark:text-stone-100">
+                  {progressTimeframe === "month" ? stats.totalSessions : Math.round(stats.totalSessions / 4)}
+                </p>
+                <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider mt-0.5">
+                  Total Sessions
+                </p>
               </div>
-              <div className="bg-secondary/50 p-4 rounded-xl flex flex-col items-center justify-center text-center">
-                <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center mb-2 shadow-sm">
-                  <Heart className="h-5 w-5 text-primary" />
+
+              <div className="bg-stone-50 dark:bg-stone-950/50 p-3.5 rounded-2xl flex flex-col items-center justify-center text-center border border-stone-200/50 dark:border-stone-800/50 hover:border-stone-300 transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white dark:bg-stone-900 flex items-center justify-center mb-1.5 shadow-xs">
+                  <Heart className="h-4.5 w-4.5 text-rose-500" />
                 </div>
-                <p className="text-2xl font-bold">20</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-1">Meditations</p>
+                <p className="text-2xl font-extrabold text-stone-900 dark:text-stone-100">
+                  {progressTimeframe === "month" ? stats.meditations : Math.round(stats.meditations / 4)}
+                </p>
+                <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider mt-0.5">
+                  Meditations
+                </p>
               </div>
-              <div className="bg-secondary/50 p-4 rounded-xl flex flex-col items-center justify-center text-center">
-                <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center mb-2 shadow-sm">
-                  <Activity className="h-5 w-5 text-primary" />
+
+              <div className="bg-stone-50 dark:bg-stone-950/50 p-3.5 rounded-2xl flex flex-col items-center justify-center text-center border border-stone-200/50 dark:border-stone-800/50 hover:border-stone-300 transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white dark:bg-stone-900 flex items-center justify-center mb-1.5 shadow-xs">
+                  <ActivityIcon className="h-4.5 w-4.5 text-orange-500" />
                 </div>
-                <p className="text-2xl font-bold">14</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-1">Exercises</p>
+                <p className="text-2xl font-extrabold text-stone-900 dark:text-stone-100">
+                  {progressTimeframe === "month" ? stats.exercises : Math.round(stats.exercises / 4)}
+                </p>
+                <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider mt-0.5">
+                  Exercises
+                </p>
               </div>
-              <div className="bg-secondary/50 p-4 rounded-xl flex flex-col items-center justify-center text-center">
-                <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center mb-2 shadow-sm">
-                  <Music className="h-5 w-5 text-primary" />
+
+              <div className="bg-stone-50 dark:bg-stone-950/50 p-3.5 rounded-2xl flex flex-col items-center justify-center text-center border border-stone-200/50 dark:border-stone-800/50 hover:border-stone-300 transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white dark:bg-stone-900 flex items-center justify-center mb-1.5 shadow-xs">
+                  <Music className="h-4.5 w-4.5 text-amber-500" />
                 </div>
-                <p className="text-2xl font-bold">18</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-1">Music</p>
+                <p className="text-2xl font-extrabold text-stone-900 dark:text-stone-100">
+                  {progressTimeframe === "month" ? stats.musicMinutes : Math.round(stats.musicMinutes / 4)}
+                </p>
+                <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider mt-0.5">
+                  Music
+                </p>
               </div>
             </CardContent>
           </Card>
         </div>
       </main>
+
+      {/* Interactive Mood Log Modal */}
+      <MoodLogModal
+        isOpen={isMoodModalOpen}
+        onClose={() => setIsMoodModalOpen(false)}
+        initialMood={currentMood}
+        initialIntensity={currentIntensity}
+        initialNote={currentNote}
+        onSave={logMood}
+      />
+
+      {/* Interactive Video Session Modal */}
+      {selectedVideoActivity && (
+        <ActivityVideoModal
+          isOpen={isVideoModalOpen}
+          onClose={() => setIsVideoModalOpen(false)}
+          activity={selectedVideoActivity}
+          mood={currentMood}
+          sessionId="dashboard-session"
+          onComplete={handleCompleteVideoActivity}
+        />
+      )}
     </div>
   );
 }
