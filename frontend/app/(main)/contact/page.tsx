@@ -1,11 +1,41 @@
 'use client';
 
+import emailjs from "@emailjs/browser";
 import React from 'react';
 import { ArrowRight, Menu } from "lucide-react";
 import { FaFacebook, FaLinkedin, FaTwitter, FaGithub,} from "react-icons/fa";
-
+import Link from "next/link"
+import { useRef } from "react";
 
 export default function Page() {
+    const form = useRef(null);
+
+    const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        if (!form.current) return;
+
+        emailjs
+            .sendForm(
+                process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+                process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+                form.current,
+                {
+                    publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
+                }
+            )
+            .then(
+                () => {
+                    alert("Message sent successfully!");
+                    form.current?.reset();
+                },
+                (error) => {
+                    console.error("FAILED...", error.text);
+                    alert("Failed to send message. Please try again.");
+                }
+            );
+     };
+
     return (
         <div className="min-h-screen flex flex-col font-sans">
             {/* Main Content */}
@@ -31,9 +61,9 @@ export default function Page() {
                                 </span>
                                 <a
                                     className="font-hanken text-xl font-semibold text-slate-900 hover:text-blue-600 transition-colors"
-                                    href="mailto:hello@finpro.com"
+                                    href="mailto:birenrawat3@gmail.com"
                                 >
-                                    hello@finpro.com
+                                    birenrawat3@gmail.com
                                 </a>
                             </div>
                             <div className="flex flex-col gap-1.5">
@@ -42,33 +72,25 @@ export default function Page() {
                                 </span>
                                 <a
                                     className="font-hanken text-xl font-semibold text-slate-900 hover:text-blue-600 transition-colors"
-                                    href="tel:+123456778"
+                                    href="tel:+918141614999"
                                 >
-                                    +1 234 567 78
+                                    +91 81416 14999
                                 </a>
                                 <p className="text-sm text-slate-500 mt-1">
-                                    Available Monday to Friday, 9 AM - 6 PM GMT
+                                    Available Monday to Friday, 9 AM - 6 PM 
                                 </p>
                             </div>
                         </div>
 
-                        <div className="mt-4">
-                            <button className="inline-flex items-center gap-2 bg-[#2e3132] text-white px-8 py-3.5 rounded-full text-sm font-semibold shadow-[0_8px_16px_rgba(46,49,50,0.2)] hover:scale-[1.02] active:scale-95 transition-all">
-                                Live Chat
-                                <ArrowRight size={18} strokeWidth={2.5} />
-                            </button>
-                        </div>
                     </div>
 
                     {/* Right Side: Contact Form Card */}
                     <div className="lg:col-span-7 mt-8 lg:mt-0">
                         <div className="bg-white p-8 md:p-12 rounded-[32px] shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-slate-100">
                             <form
+                                ref={form}
                                 className="flex flex-col gap-6"
-                                onSubmit={(e) => {
-                                    e.preventDefault();
-                                    alert('Message sent successfully!');
-                                }}
+                                onSubmit={sendEmail}
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="flex flex-col gap-2">
@@ -77,6 +99,7 @@ export default function Page() {
                                         </label>
                                         <input
                                             className="w-full h-[52px] px-4 rounded-lg border border-slate-200 bg-[#f8f9fa] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm placeholder:text-slate-400"
+                                            name="first_name"
                                             id="first-name"
                                             placeholder="Enter your first name..."
                                             type="text"
@@ -89,6 +112,7 @@ export default function Page() {
                                         </label>
                                         <input
                                             className="w-full h-[52px] px-4 rounded-lg border border-slate-200 bg-[#f8f9fa] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm placeholder:text-slate-400"
+                                            name="last_name"
                                             id="last-name"
                                             placeholder="Enter your last name..."
                                             type="text"
@@ -103,6 +127,7 @@ export default function Page() {
                                     </label>
                                     <input
                                         className="w-full h-[52px] px-4 rounded-lg border border-slate-200 bg-[#f8f9fa] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm placeholder:text-slate-400"
+                                        name="email"
                                         id="email"
                                         placeholder="Enter your email address..."
                                         type="email"
@@ -116,6 +141,7 @@ export default function Page() {
                                     </label>
                                     <textarea
                                         className="w-full p-4 rounded-lg border border-slate-200 bg-[#f8f9fa] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm resize-none placeholder:text-slate-400"
+                                        name="message"
                                         id="message"
                                         placeholder="Enter your message..."
                                         rows={5}
@@ -178,13 +204,13 @@ export default function Page() {
                     <div className="flex flex-col gap-5">
                         <h4 className="font-hanken text-lg font-bold text-slate-900">Social Media</h4>
                         <div className="flex gap-4 items-center">
-                            <a className="text-slate-400 hover:text-blue-600 transition-colors" href="#" aria-label="LinkedIn">
+                            <a className="text-slate-400 hover:text-blue-600 transition-colors" href="https://www.linkedin.com/in/biren-rawat-8a0328315/" aria-label="LinkedIn">
                                 <FaLinkedin size={22} fill="currentColor" strokeWidth={0} />
                             </a>
-                            <a className="text-slate-400 hover:text-blue-600 transition-colors" href="#" aria-label="Facebook">
+                            <a className="text-slate-400 hover:text-blue-600 transition-colors" href="https://www.facebook.com/biren.rawat.748438/" aria-label="Facebook">
                                 <FaFacebook size={22} fill="currentColor" strokeWidth={0} />
                             </a>
-                            <a className="text-slate-400 hover:text-blue-600 transition-colors" href="#" aria-label="X (Twitter)">
+                            <a className="text-slate-400 hover:text-blue-600 transition-colors" href="https://x.com/biren_rawat" aria-label="X (Twitter)">
                                 <FaTwitter size={22} fill="currentColor" strokeWidth={0} />
                             </a>
                         </div>

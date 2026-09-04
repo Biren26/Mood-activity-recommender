@@ -68,11 +68,11 @@ export function Navbar() {
           </>
         )}
 
-        {isLoggedIn && (
+        {/* {isLoggedIn && (
           <button className="text-on-surface-variant hover:text-primary transition-colors duration-200 ml-2">
             <Bell className="w-6 h-6" />
           </button>
-        )}
+        )} */}
 
         <ThemeToggle />
 
@@ -133,15 +133,6 @@ export function Navbar() {
                     <span className="font-body font-semibold text-sm flex-1 pointer-events-none">Profile</span>
                   </SheetClose>
                   <Link
-                    href="/Settings"
-                    className="flex items-center px-6 py-4 mx-2 rounded-lg hover:bg-surface-container-high hover:translate-x-1 transition-all group cursor-pointer text-on-surface"
-                  >
-                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container mr-4 group-hover:bg-primary-container/10 transition-colors">
-                      <Settings className="w-5 h-5 text-on-surface-variant group-hover:text-primary transition-colors" />
-                    </div>
-                    <span className="font-body font-semibold text-sm flex-1">Settings</span>
-                  </Link>
-                  <Link
                     href="/contact"
                     className="flex items-center px-6 py-4 mx-2 rounded-lg hover:bg-surface-container-high hover:translate-x-1 transition-all group cursor-pointer text-on-surface"
                   >
@@ -160,7 +151,7 @@ export function Navbar() {
                     <span className="font-body font-semibold text-sm flex-1">About</span>
                   </Link>
                   <Link
-                    href="/Help"
+                    href="/help"
                     className="flex items-center px-6 py-4 mx-2 rounded-lg hover:bg-surface-container-high hover:translate-x-1 transition-all group cursor-pointer text-on-surface"
                   >
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container mr-4 group-hover:bg-primary-container/10 transition-colors">
