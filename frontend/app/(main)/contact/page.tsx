@@ -8,7 +8,7 @@ import Link from "next/link"
 import { useRef } from "react";
 
 export default function Page() {
-    const form = useRef(null);
+    const form = useRef<HTMLFormElement>(null);
 
     const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
