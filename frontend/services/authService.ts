@@ -24,7 +24,7 @@ export const getCurrentUser = async (): Promise<UserOut> => {
   return response.data;
 };
 
-//for login out
+//for logout
 export const logoutUser = async (): Promise<void> => {
   await api.post("/auth/logout");
 };
