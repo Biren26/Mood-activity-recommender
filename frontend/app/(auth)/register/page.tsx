@@ -1,6 +1,6 @@
 "use client";
 
-//import file 
+// User registration page component supporting email/password sign up and Google OAuth
 import { SignUpSchema } from "@/schemas/signUp";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldGroup, Field, FieldLabel, FieldError } from "@/components/ui/field";
@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 import { getCurrentUser, loginUser, registerUser, loginWithGoogle } from "@/services/authService";
 import { useAuth } from "@/contexts/AuthContext";
 
+// Form input values inferred from sign up schema
 type SignUpFormValues = {
     name: string;
     email: string;

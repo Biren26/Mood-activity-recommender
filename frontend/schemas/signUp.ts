@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-//schema for the sing up 
+// Validation schema for user registration form
 export const SignUpSchema = z
   .object({
     name: z

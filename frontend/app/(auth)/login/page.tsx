@@ -14,14 +14,14 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 
-//login schema type
+// Form input values inferred from login schema
 type LoginFormValues = {
     email: string;
     password: string;
 };
 
 
-//login function
+// User login page component supporting email/password and Google OAuth
 export default function Sign_Up() {
     const router = useRouter();
     const { setUser } = useAuth();

@@ -33,7 +33,7 @@ export default function RecommendationSection({ data, onReset }: Props) {
     try {
       await trackActivityOpen(sessionId, activityId);
     } catch {
-      // Non-critical tracking error
+      // Non-critical tracking error; continue gracefully
     }
   }
 
@@ -41,7 +41,7 @@ export default function RecommendationSection({ data, onReset }: Props) {
     try {
       await trackActivityComplete(sessionId, activityId);
     } catch {
-      // Non-critical tracking error
+      // Non-critical tracking error; continue gracefully
     }
     setIsVideoModalOpen(false);
     setShowRating(true);
@@ -68,7 +68,7 @@ export default function RecommendationSection({ data, onReset }: Props) {
           </button>
         </div>
 
-        {/* Top pick — featured, text left / photo right, single border around both */}
+        {/* Featured top pick activity */}
         <p className="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-3">
           Top pick for you
         </p>
@@ -82,7 +82,7 @@ export default function RecommendationSection({ data, onReset }: Props) {
           />
         </div>
 
-        {/* Other options */}
+        {/* Additional recommended activity options */}
         <p className="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-4">
           More activities for your mood
         </p>

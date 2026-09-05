@@ -11,7 +11,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-//profile setting
+// User profile settings page for managing personal details and preferences
 export default function ProfileSettings() {
   const router = useRouter();
   const { user } = useAuth();
@@ -133,7 +133,7 @@ export default function ProfileSettings() {
               />
             </div>
             <div className="md:col-span-2 flex justify-end gap-4 mt-2 pt-6 border-t border-surface-container-high">
-              {/* Cancel Action Button wrapper */}
+              {/* Cancel Action */}
               <Button
                 asChild
                 variant="ghost"
@@ -142,9 +142,9 @@ export default function ProfileSettings() {
                 <Link href="/">Cancel</Link>
               </Button>
 
-              {/* Save Changes Form Submission Button wrap */}
+              {/* Save Changes Form Submission */}
               <Button
-                type="submit" // Using actual form submission execution triggers handleSave natively
+                type="submit"
                 className="h-12 px-6 rounded-lg bg-primary text-primary-foreground border-outline-variant  font-body font-semibold text-sm hover:bg-primary/90 transition-colors shadow-sm"
               >
                 Save Changes

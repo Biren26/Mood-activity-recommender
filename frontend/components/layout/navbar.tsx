@@ -105,7 +105,7 @@ export function Navbar() {
                   </div>
                 </SheetHeader>
                 <nav className="flex flex-col py-2 w-full flex-1 overflow-y-auto">
-                  {/* Added Dashboard link for mobile */}
+                  {/* Dashboard link for authenticated user */}
                   <SheetClose render={
                     <Link
                       href="/dashboard"

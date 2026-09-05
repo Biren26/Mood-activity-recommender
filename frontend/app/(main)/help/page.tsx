@@ -59,7 +59,7 @@ export default function HelpCenter() {
       <section className="mb-16">
         <h2 className="text-2xl font-display font-bold text-on-background mb-8">Still Need Help?</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1 */}
+          {/* Email Support Card */}
           <div className="bg-surface-container-lowest rounded-2xl p-8 flex flex-col items-center text-center border border-outline-variant/30 shadow-[0_4px_20px_rgba(142,78,20,0.05)] hover:border-primary-container/30 transition-colors">
             <div className="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center mb-5">
               <Mail className="text-primary-container w-8 h-8" />
@@ -71,7 +71,7 @@ export default function HelpCenter() {
             </a>
           </div>
 
-          {/* Card 2 */}
+          {/* Feedback Card */}
           <div className="bg-surface-container-lowest rounded-2xl p-8 flex flex-col items-center text-center border border-outline-variant/30 shadow-[0_4px_20px_rgba(142,78,20,0.05)] hover:border-primary-container/30 transition-colors">
             <div className="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center mb-5">
               <MessageCircle className="text-primary-container w-8 h-8" />
@@ -83,7 +83,7 @@ export default function HelpCenter() {
             </a>
           </div>
 
-          {/* Card 3 */}
+          {/* User Guide Card */}
           <div className="bg-surface-container-lowest rounded-2xl p-8 flex flex-col items-center text-center border border-outline-variant/30 shadow-[0_4px_20px_rgba(142,78,20,0.05)] hover:border-primary-container/30 transition-colors">
             <div className="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center mb-5">
               <BookOpen className="text-primary-container w-8 h-8" />

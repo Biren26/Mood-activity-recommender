@@ -5,7 +5,7 @@ import { ArrowRight, Clock, Gauge, Star, Users, Wind, Hand, Trees, Moon, Palette
 import { Activity } from "@/types/activity";
 import { ACTIVITY_IMAGES } from "@/lib/moods";
 
-//ICON for the each activity
+// Fallback icon and background styling per activity category
 const ACTIVITY_FALLBACK_ICON: Record<string, { icon: typeof Users; bg: string; iconColor: string }> = {
   social: { icon: Users, bg: "bg-lime-100 dark:bg-lime-900/30", iconColor: "text-lime-700 dark:text-lime-300" },
   breathing: { icon: Wind, bg: "bg-teal-100 dark:bg-teal-900/30", iconColor: "text-teal-700 dark:text-teal-300" },
@@ -23,7 +23,7 @@ interface Props {
   variant?: "grid" | "featured";
 }
 
-//Acitivity card
+// Activity card component for displaying recommended activities in grid or featured view
 export default function ActivityCard({ activity, rank, sessionId, onOpen, variant = "grid" }: Props) {
   const isTop = rank === 1;
   const img = ACTIVITY_IMAGES[activity.category];

@@ -2,14 +2,14 @@ import { useState } from "react"
 import { fetchRecommendations } from "@/services/activityService"
 import { RecommendResponse, Mood } from "@/types/activity"
 
-//hooks for recommendation
+// Custom hook for fetching and managing mood-based activity recommendations
 export function useRecommendations() {
   const [data, setData] = useState<RecommendResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
 
-  //hooks for mood 
+  // Fetch recommendations based on selected mood and intensity level
   async function recommend(mood: Mood, intensity: number) {
     setLoading(true)
     setError(null)
@@ -23,7 +23,7 @@ export function useRecommendations() {
     }
   }
    
-  //it rest the data and error 
+  // Reset recommendations and clear error states
   function reset() {
     setData(null)
     setError(null)

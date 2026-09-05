@@ -7,7 +7,7 @@ import { FaFacebook, FaLinkedin, FaTwitter, FaGithub,} from "react-icons/fa";
 import Link from "next/link"
 import { useRef } from "react";
 
-//here emailjs is used for the gmail
+// Contact form page with EmailJS client-side message delivery
 export default function Page() {
     const form = useRef<HTMLFormElement>(null);
 

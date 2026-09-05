@@ -1,6 +1,6 @@
 "use client";
 
-// context for the user authentication
+// Context and provider for global user authentication state
 import {createContext, useContext, useEffect, useState, type ReactNode,} from "react";
 import { getCurrentUser } from "@/services/authService";
 import type { UserOut } from "@/types/user";
@@ -12,7 +12,7 @@ type AuthContextType = {
 };
 
 
-//create content 
+// Create authentication context instance
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -47,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 }
 
-//use authentication
+// Custom hook to access authentication context throughout the app
 export function useAuth() {
     const context = useContext(AuthContext);
 

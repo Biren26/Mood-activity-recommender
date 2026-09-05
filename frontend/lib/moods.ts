@@ -1,7 +1,7 @@
 import { MoodOption } from "@/types/activity";
 import type { StaticImageData } from "next/image"
 
-//category for the moods
+// Predefined mood categories with display styling and emojis
 export const MOODS: MoodOption[] = [
   { key: "happy", label: "Happy", emoji: "😀", color: "bg-amber-100/50 text-amber-900 border-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-800" },
   { key: "calm", label: "Calm", emoji: "😌", color: "bg-emerald-100/50 text-emerald-900 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-200 dark:border-emerald-800" },
@@ -13,7 +13,7 @@ export const MOODS: MoodOption[] = [
 ]
  
 
-//intensity value
+// Intensity scale options for mood rating (1 - 5)
 export const INTENSITIES = [
   { value: 1, label: "Mild • barely noticeable" },
   { value: 2, label: "Slight • a little bit" },
@@ -22,7 +22,7 @@ export const INTENSITIES = [
   { value: 5, label: "Severe • very intense" },
 ]
  
-//images for activities
+// Static image asset mappings for activity categories
 export const ACTIVITY_IMAGES: Record<string, string> = {
   yoga: "/yoga.png",
   music: "/music.jpg",
