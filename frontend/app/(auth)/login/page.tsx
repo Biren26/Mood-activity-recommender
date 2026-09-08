@@ -14,7 +14,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 
-// Form input values inferred from login schema
+
 type LoginFormValues = {
     email: string;
     password: string;

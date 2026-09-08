@@ -81,7 +81,7 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* CTA Section, */}
       <section className="bg-secondary-fixed rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-10 relative overflow-hidden">
         <div className="w-full md:w-1/3 flex justify-center relative z-10">
           <div className="relative w-48 h-48">
