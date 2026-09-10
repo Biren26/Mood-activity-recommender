@@ -67,7 +67,7 @@ export default function AboutUs() {
           </ul>
         </div>
 
-        {/* Why We Built This Card */}
+        {/* Why and how We Built This Card */}
         <div className="md:col-span-6 bg-surface-container-lowest rounded-2xl p-8 md:p-10 border border-outline-variant/30 shadow-[0_4px_20px_rgba(142,78,20,0.05)]">
           <div className="flex items-center gap-5 mb-8">
             <div className="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0">
