@@ -5,6 +5,8 @@ from sqlalchemy import String, Integer, Text,  DateTime, ForeignKey, Boolean
 from datetime import datetime
 from app.database import Base
 
+
+//user class
 class User(Base):
     __tablename__="users"
 
